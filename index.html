@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Absensi Perangkat Desa — V2</title>
+  <title>Absensi Perangkat Desa — V3</title>
   <style>
     :root {
       --biru-utama: #082f63;
@@ -46,20 +46,22 @@
       padding: 34px 24px 58px;
     }
     .logo-absensi {
-      width: 92px;
-      height: 92px;
+      width: 96px;
+      height: 96px;
       margin: 0 auto 14px;
-      background: linear-gradient(160deg, #ffffff 0%, #eff6ff 100%);
-      border-radius: 26px;
+      background: transparent;
+      border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 10px 24px rgba(4, 20, 44, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 8px 20px rgba(4, 20, 44, 0.28);
+      border: none;
     }
-    .logo-absensi svg {
-      width: 62px;
-      height: 62px;
+    .logo-absensi img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
       display: block;
     }
     .login-hero h2 {
@@ -102,38 +104,13 @@
     .btn-masuk-canva:hover {
       background: var(--biru-gelap);
     }
-    .btn-sidik-jari {
-      background: var(--biru-muda);
-      color: var(--biru-utama);
-      border: 1px solid #bfdbfe;
-      padding: 12px;
-      border-radius: 12px;
-      font-size: 14px;
-      margin-top: 8px;
-    }
-    .btn-sidik-jari:hover {
-      background: #dbeafe;
-    }
-    .btn-link-sandi {
-      background: transparent;
-      color: var(--biru-aksen);
-      font-size: 13px;
-      font-weight: bold;
-      margin-top: 8px;
-      padding: 6px;
-      text-decoration: underline;
-    }
-    .btn-link-sandi:hover {
-      background: transparent;
-      color: var(--biru-utama);
-    }
     .status-login-senada {
       background: var(--biru-muda);
       border: 1px solid #bfdbfe;
       color: #1e293b;
       padding: 12px 14px;
       border-radius: 12px;
-      margin-top: 12px;
+      margin-top: 14px;
       font-size: 13px;
       text-align: center;
       white-space: pre-wrap;
@@ -398,24 +375,6 @@
       font-size: 14px;
       font-weight: bold;
       color: var(--teks);
-    }
-    .grup-tombol-kecil {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .btn-ubah-sandi-kecil {
-      background: var(--biru-muda);
-      color: var(--biru-utama);
-      border: 1px solid #bfdbfe;
-      border-radius: 999px;
-      padding: 5px 12px;
-      margin-top: 0;
-      width: auto;
-      font-size: 12px;
-    }
-    .btn-ubah-sandi-kecil:hover {
-      background: #dbeafe;
     }
     .ringkasan-kompak {
       background: var(--putih);
@@ -1311,26 +1270,11 @@
 </head>
 <body>
 
-  <!-- HALAMAN 1: LOGIN -->
+  <!-- HALAMAN 1: LOGIN (TANPA SANDI & SIDIK JARI) -->
   <div id="halaman-login" class="login-wrap">
     <div class="login-hero">
-      <div class="logo-absensi" aria-label="Logo Absensi GPS Elegan">
-        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="gradPin" x1="36" y1="14" x2="54" y2="44" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#2563eb"/>
-              <stop offset="100%" stop-color="#082f63"/>
-            </linearGradient>
-          </defs>
-          <rect x="9" y="13" width="32" height="38" rx="8" fill="#dbeafe" stroke="#082f63" stroke-width="2.5"/>
-          <path d="M9 22H41" stroke="#082f63" stroke-width="2.5"/>
-          <circle cx="17" cy="17.5" r="1.6" fill="#082f63"/>
-          <circle cx="33" cy="17.5" r="1.6" fill="#082f63"/>
-          <path d="M16.5 33.5L21 38L29.5 29" stroke="#15803d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M16 44H26" stroke="#475569" stroke-width="2.4" stroke-linecap="round"/>
-          <path d="M45 18C38.925 18 34 22.925 34 29C34 37.25 45 48 45 48C45 48 56 37.25 56 29C56 22.925 51.075 18 45 18Z" fill="url(#gradPin)" stroke="#ffffff" stroke-width="2"/>
-          <circle cx="45" cy="29" r="4" fill="#ffffff"/>
-        </svg>
+      <div class="logo-absensi" aria-label="Logo Absensi Desa">
+        <img src="logo-pemdes.png" alt="Logo Absensi Desa" onerror="this.style.display='none';" />
       </div>
       <h2>Absensi Perangkat Desa</h2>
       <p>Masuk untuk mencatat kehadiran harian Anda.</p>
@@ -1338,17 +1282,11 @@
 
     <div class="login-kartu">
       <label for="username">Username Login</label>
-      <input id="username" class="input-canva" placeholder="Masukkan username" />
-
-      <label for="kata-sandi">Kata Sandi</label>
-      <input id="kata-sandi" class="input-canva" type="password" placeholder="Masukkan Sandi" />
+      <input id="username" class="input-canva" placeholder="Masukkan username Anda" />
 
       <button id="btn-cek" type="button" class="btn-masuk-canva" onclick="cekKoneksiDanUser()">Masuk</button>
-      <button id="btn-login-sidik-jari" type="button" class="btn-sidik-jari" onclick="loginDenganSidikJari()">Masuk dengan Sidik Jari</button>
 
-      <button type="button" class="btn-link-sandi" onclick="bukaModalLupaSandi()">Lupa Sandi?</button>
-
-      <div id="status-koneksi" class="status-login-senada">Masukkan username dan sandi, lalu klik "Masuk" atau "Masuk dengan Sidik Jari".</div>
+      <div id="status-koneksi" class="status-login-senada">Masukkan username Anda, lalu klik "Masuk".</div>
     </div>
 
     <div class="jam-kerja-box">
@@ -1359,34 +1297,7 @@
       </div>
     </div>
 
-    <div class="footer-desa">@Copyright Pemdes Margapura V01</div>
-  </div>
-
-  <!-- MODAL 1: LUPA SANDI -->
-  <div id="modal-lupa-sandi" class="modal-backdrop tersembunyi" role="dialog" aria-modal="true" aria-labelledby="judul-modal-lupa">
-    <div class="modal-dialog-box">
-      <div class="modal-header">
-        <h3 id="judul-modal-lupa" class="modal-title">Permintaan Lupa Sandi</h3>
-        <button type="button" class="btn-tutup-modal" aria-label="Tutup" onclick="tutupModal('modal-lupa-sandi')">&times;</button>
-      </div>
-      <div class="modal-body">
-        <p style="margin:0 0 8px;font-size:12px;color:var(--abu);line-height:1.45;">
-          Kirim permintaan ke Admin.
-        </p>
-        <label for="lupa-username" style="margin-top:4px;">Username Akun</label>
-        <input id="lupa-username" class="input-canva" placeholder="Masukkan username" />
-
-        <label for="lupa-catatan">Catatan Tambahan (Opsional)</label>
-        <input id="lupa-catatan" class="input-canva" placeholder="Misal: Mohon kirim ke WA saya" />
-
-        <div id="lupa-sandi-pesan" class="hasil tersembunyi"></div>
-
-        <div class="baris2" style="margin-top:14px;">
-          <button type="button" style="margin-top:0;" onclick="kirimPermintaanLupaSandi()">Kirim Permintaan</button>
-          <button type="button" class="keluar" style="margin-top:0;" onclick="tutupModal('modal-lupa-sandi')">Tutup</button>
-        </div>
-      </div>
-    </div>
+    <div class="footer-desa">Pemerintah Desa</div>
   </div>
 
   <!-- HALAMAN 2: BERANDA PEMDES -->
@@ -1428,8 +1339,8 @@
       </div>
 
       <div class="aksi-utama-grid">
-        <button type="button" class="btn-aksi-gps" onclick="bukaHalamanGPS('halaman-pemdes')">Absensi</button>
-        <button type="button" class="btn-aksi-izin" onclick="bukaHalamanIzin()">Ajukan Izin/Cuti</button>
+        <button type="button" class="btn-aksi-gps" onclick="bukaHalamanGPS('halaman-pemdes')">Absen Masuk / Pulang<br />GPS</button>
+        <button type="button" class="btn-aksi-izin" onclick="bukaHalamanIzin()">Ajukan Izin / Cuti</button>
       </div>
 
       <div class="kartu-verif">
@@ -1442,10 +1353,6 @@
 
       <div class="ringkasan-header-row">
         <h3 class="judul-ringkasan">Ringkasan Bulan Ini</h3>
-        <div class="grup-tombol-kecil">
-          <button type="button" class="btn-ubah-sandi-kecil" onclick="daftarkanSidikJariAkunAktif('pemdes')">Aktifkan Sidik Jari</button>
-          <button type="button" class="btn-ubah-sandi-kecil" onclick="bukaModalUbahSandi()">Edit Sandi</button>
-        </div>
       </div>
 
       <div class="ringkasan-kompak">
@@ -1473,8 +1380,6 @@
         </div>
       </div>
 
-      <div id="pemdes-sandi-pesan" class="hasil tersembunyi"></div>
-
       <div class="aksi-bawah-kecil">
         <button type="button" class="keluar" onclick="muatRekapPemdes()">Segarkan Data Beranda</button>
         <button type="button" class="keluar" onclick="mintaKonfirmasiKeluar()">Keluar</button>
@@ -1484,33 +1389,6 @@
     <div class="nav-bawah-canva">
       <button type="button" class="btn-nav-tab aktif" onclick="muatRekapPemdes()">Beranda</button>
       <button type="button" class="btn-nav-tab" onclick="bukaHalamanIzin()">Izin / Cuti</button>
-    </div>
-  </div>
-
-  <!-- MODAL 2: UBAH SANDI PEMDES -->
-  <div id="modal-ubah-sandi" class="modal-backdrop tersembunyi" role="dialog" aria-modal="true" aria-labelledby="judul-modal-ubah-sandi">
-    <div class="modal-dialog-box">
-      <div class="modal-header">
-        <h3 id="judul-modal-ubah-sandi" class="modal-title">Ubah Sandi Akun</h3>
-        <button type="button" class="btn-tutup-modal" aria-label="Tutup" onclick="tutupModal('modal-ubah-sandi')">&times;</button>
-      </div>
-      <div class="modal-body">
-        <label for="sandi-lama" style="margin-top:0;">Sandi Saat Ini</label>
-        <input id="sandi-lama" class="input-canva" type="password" placeholder="Masukkan sandi saat ini" />
-
-        <label for="sandi-baru">Sandi Baru</label>
-        <input id="sandi-baru" class="input-canva" type="password" placeholder="Minimal 4 karakter" />
-
-        <label for="sandi-baru-konfirmasi">Ulangi Sandi Baru</label>
-        <input id="sandi-baru-konfirmasi" class="input-canva" type="password" placeholder="Ketik ulang sandi baru" />
-
-        <div id="modal-sandi-pesan" class="hasil tersembunyi"></div>
-
-        <div class="baris2" style="margin-top:14px;">
-          <button type="button" style="margin-top:0;" onclick="simpanSandiPemdes()">Simpan Sandi</button>
-          <button type="button" class="keluar" style="margin-top:0;" onclick="tutupModal('modal-ubah-sandi')">Batal</button>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -1644,7 +1522,7 @@
       <div id="izin-pesan" class="hasil tersembunyi"></div>
 
       <div class="info-aturan-biru">
-        Cuti dapat diajukan kapanpun dan dimanapun.<br /><br />
+        Cuti dapat diajukan tanpa batasan zona GPS dan tanpa batasan waktu.<br /><br />
         Izin/cuti dihitung membantu pemenuhan target setelah diterima oleh Kades atau Sekdes.
       </div>
 
@@ -1707,7 +1585,6 @@
       <div class="judul-seksi-canva">Daftar Pemdes yang Telah Diverifikasi (Bulan Ini)</div>
       <div id="admin-daftar-terverifikasi">Memuat daftar yang telah diverifikasi...</div>
 
-      <button type="button" class="btn-sidik-jari" onclick="daftarkanSidikJariAkunAktif('admin')">Aktifkan Sidik Jari di HP Ini</button>
       <button type="button" class="keluar" onclick="mintaKonfirmasiKeluar()">Keluar</button>
     </div>
 
@@ -1778,12 +1655,12 @@
     </div>
   </div>
 
-  <!-- HALAMAN 7: ADMIN — DATABASE PEMDES & PERMINTAAN LUPA SANDI -->
+  <!-- HALAMAN 7: ADMIN — DATABASE PEMDES -->
   <div id="halaman-admin-pemdes" class="admin-canva-wrap tersembunyi">
     <div class="admin-canva-header">
       <div>
         <h2>Database Pemdes</h2>
-        <div class="sub-admin">Daftar Akun, Sandi, Kunci 1 HP &amp; Lupa Sandi</div>
+        <div class="sub-admin">Daftar Akun, Foto Profil &amp; Kunci 1 HP</div>
       </div>
       <span id="admin-pemdes-badge" class="pil-admin-putih">Admin</span>
     </div>
@@ -1793,9 +1670,6 @@
         <button type="button" style="margin-top:0;border-radius:12px;" onclick="bukaModalTambahPemdes()">+ Tambah Data Pemdes Baru</button>
         <div id="admin-pemdes-pesan" class="hasil tersembunyi"></div>
       </div>
-
-      <div class="judul-seksi-canva">Permintaan Lupa Sandi (Dari Halaman Login)</div>
-      <div id="admin-daftar-lupa-sandi">Memuat permintaan lupa sandi...</div>
 
       <div class="judul-seksi-canva">Daftar Akun Pemdes &amp; Status Kunci Perangkat</div>
       <div id="admin-tabel-pemdes">Memuat database pemdes...</div>
@@ -1810,7 +1684,7 @@
     </div>
   </div>
 
-  <!-- MODAL 3: TAMBAH / EDIT DATA PEMDES (SINKRON) -->
+  <!-- MODAL: TAMBAH / EDIT DATA PEMDES -->
   <div id="modal-form-pemdes" class="modal-backdrop tersembunyi" role="dialog" aria-modal="true" aria-labelledby="judul-modal-pemdes">
     <div class="modal-dialog-box">
       <div class="modal-header">
@@ -1826,16 +1700,11 @@
         <label for="pemdes-inp-username">Username Login</label>
         <input id="pemdes-inp-username" class="input-canva" placeholder="Contoh: rian.keu" />
 
-        <div class="baris2">
-          <div>
-            <label for="pemdes-inp-jabatan">Jabatan</label>
-            <input id="pemdes-inp-jabatan" class="input-canva" placeholder="Contoh: Kaur Keuangan" />
-          </div>
-          <div>
-            <label for="pemdes-inp-sandi">Sandi Tersimpan</label>
-            <input id="pemdes-inp-sandi" class="input-canva" value="123456" placeholder="Default: 123456" />
-          </div>
-        </div>
+        <label for="pemdes-inp-jabatan">Jabatan</label>
+        <input id="pemdes-inp-jabatan" class="input-canva" placeholder="Contoh: Kaur Keuangan" />
+
+        <label for="pemdes-inp-foto">URL Foto Profil (Opsional)</label>
+        <input id="pemdes-inp-foto" class="input-canva" placeholder="https://.../foto.jpg" />
 
         <div class="baris2">
           <div>
@@ -1870,9 +1739,7 @@
 
     const KANTOR_DEFAULT = { lat: 0.506457, lng: 120.960255, normal: 35, cadangan: 70 };
     const TARIF_DENDA_DEFAULT = 80000;
-    const SANDI_DEFAULT = "123456";
-    const STORAGE_DEVICE_KEY = "pemdes_v2_device_id";
-    const STORAGE_WEBAUTHN_PREFIX = "pemdes_v2_webauthn_";
+    const STORAGE_DEVICE_KEY = "pemdes_v3_device_id";
 
     let pengaturanKantor = { ...KANTOR_DEFAULT };
     let akunAktif = null;
@@ -2057,191 +1924,6 @@
       return `${ringkas} · ${plat}`;
     }
 
-    function bufferKeBase64Url(buf) {
-      const bytes = new Uint8Array(buf);
-      let bin = "";
-      for (let i = 0; i < bytes.byteLength; i++) {
-        bin += String.fromCharCode(bytes[i]);
-      }
-      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
-    }
-
-    function base64UrlKeBuffer(b64url) {
-      const b64 = b64url.replace(/-/g, "+").replace(/_/g, "/");
-      const pad = "=".repeat((4 - (b64.length % 4)) % 4);
-      const bin = atob(b64 + pad);
-      const bytes = new Uint8Array(bin.length);
-      for (let i = 0; i < bin.length; i++) {
-        bytes[i] = bin.charCodeAt(i);
-      }
-      return bytes.buffer;
-    }
-
-    function teksKeBuffer(teks) {
-      return new TextEncoder().encode(String(teks));
-    }
-
-    function webauthnTersedia() {
-      return Boolean(window.PublicKeyCredential && navigator.credentials && window.isSecureContext);
-    }
-
-    async function daftarkanSidikJariAkunAktif(sumber = "pemdes") {
-      const pesanPemdes = document.getElementById("pemdes-sandi-pesan");
-      const pesanAdmin = document.getElementById("admin-detail");
-      const targetBox = sumber === "admin" ? pesanAdmin : pesanPemdes;
-
-      targetBox.classList.remove("tersembunyi", "sukses");
-
-      if (!akunAktif) {
-        targetBox.textContent = "Sesi akun tidak ditemukan.";
-        return;
-      }
-      if (!webauthnTersedia()) {
-        targetBox.textContent = "Perangkat atau peramban ini tidak mendukung login sidik jari (WebAuthn/HTTPS).";
-        return;
-      }
-
-      targetBox.textContent = "Menyiapkan pendaftaran sidik jari di HP ini...";
-
-      try {
-        const challenge = crypto.getRandomValues(new Uint8Array(32));
-        const userIdBytes = teksKeBuffer(`user-${akunAktif.id}-${akunAktif.username_login}`);
-        const rpId = window.location.hostname || "localhost";
-
-        const kredensial = await navigator.credentials.create({
-          publicKey: {
-            challenge,
-            rp: {
-              name: "Absensi Perangkat Desa",
-              id: rpId
-            },
-            user: {
-              id: userIdBytes,
-              name: akunAktif.username_login,
-              displayName: akunAktif.nama_lengkap || akunAktif.username_login
-            },
-            pubKeyCredParams: [
-              { alg: -7, type: "public-key" },
-              { alg: -257, type: "public-key" }
-            ],
-            authenticatorSelection: {
-              authenticatorAttachment: "platform",
-              userVerification: "required"
-            },
-            timeout: 60000,
-            attestation: "none"
-          }
-        });
-
-        if (!kredensial || !kredensial.rawId) {
-          targetBox.textContent = "Pendaftaran sidik jari dibatalkan atau gagal.";
-          return;
-        }
-
-        const credIdB64 = bufferKeBase64Url(kredensial.rawId);
-        const devId = getDeviceIdLokal();
-
-        localStorage.setItem(`${STORAGE_WEBAUTHN_PREFIX}${akunAktif.username_login.toLowerCase()}`, credIdB64);
-
-        try {
-          await fetch(`${baseUrl()}/users?id=eq.${encodeURIComponent(akunAktif.id)}`, {
-            method: "PATCH",
-            headers: headerDasar({
-              "Content-Type": "application/json",
-              "Prefer": "return=minimal"
-            }),
-            body: JSON.stringify({
-              webauthn_credential_id: credIdB64,
-              webauthn_device_id: devId
-            })
-          });
-        } catch (_) {}
-
-        akunAktif.webauthn_credential_id = credIdB64;
-        akunAktif.webauthn_device_id = devId;
-
-        targetBox.classList.add("sukses");
-        targetBox.textContent = `Sidik jari berhasil diaktifkan untuk akun "${akunAktif.nama_lengkap || akunAktif.username_login}" di HP ini.`;
-      } catch (err) {
-        targetBox.textContent = `Gagal mengaktifkan sidik jari: ${err.message || err}`;
-      }
-    }
-
-    async function loginDenganSidikJari() {
-      const kotakHasil = document.getElementById("status-koneksi");
-      const btn = document.getElementById("btn-login-sidik-jari");
-      const uname = document.getElementById("username").value.trim();
-
-      kotakHasil.classList.remove("sukses");
-
-      if (!uname) {
-        kotakHasil.textContent = "Masukkan Username Login terlebih dahulu sebelum klik \"Masuk dengan Sidik Jari\".";
-        return;
-      }
-      if (!webauthnTersedia()) {
-        kotakHasil.textContent = "Login sidik jari (WebAuthn) tidak didukung pada perangkat atau peramban ini.";
-        return;
-      }
-
-      btn.disabled = true;
-      kotakHasil.textContent = "Memeriksa akun & meminta verifikasi sidik jari...";
-
-      try {
-        const endpoint = `${baseUrl()}/users?username_login=eq.${encodeURIComponent(uname)}&select=*`;
-        const respon = await fetch(endpoint, {
-          method: "GET",
-          headers: headerDasar()
-        });
-        if (!respon.ok) {
-          kotakHasil.textContent = `Gagal memeriksa akun (${respon.status}): ${await respon.text()}`;
-          return;
-        }
-        const rows = await respon.json();
-        if (!Array.isArray(rows) || rows.length === 0) {
-          kotakHasil.textContent = `Username "${uname}" tidak ditemukan pada tabel users.`;
-          return;
-        }
-
-        const userRow = rows[0];
-        const credIdTersimpan = userRow.webauthn_credential_id || localStorage.getItem(`${STORAGE_WEBAUTHN_PREFIX}${uname.toLowerCase()}`);
-
-        if (!credIdTersimpan) {
-          kotakHasil.textContent =
-            `Sidik jari belum terdaftar untuk akun "${uname}". Silakan login dengan sandi terlebih dahulu lalu klik "Aktifkan Sidik Jari".`;
-          return;
-        }
-
-        const challenge = crypto.getRandomValues(new Uint8Array(32));
-        const rpId = window.location.hostname || "localhost";
-
-        const assertion = await navigator.credentials.get({
-          publicKey: {
-            challenge,
-            rpId,
-            allowCredentials: [
-              {
-                id: base64UrlKeBuffer(credIdTersimpan),
-                type: "public-key"
-              }
-            ],
-            userVerification: "required",
-            timeout: 60000
-          }
-        });
-
-        if (!assertion) {
-          kotakHasil.textContent = "Verifikasi sidik jari tidak berhasil.";
-          return;
-        }
-
-        await selesaikanLoginSukses(userRow, uname, kotakHasil);
-      } catch (err) {
-        kotakHasil.textContent = `Login sidik jari gagal/dibatalkan: ${err.message || err}`;
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
     async function selesaikanLoginSukses(userRow, uname, kotakHasil) {
       const deviceIdLokal = getDeviceIdLokal();
       if (userRow.role !== "admin") {
@@ -2423,9 +2105,9 @@
     }
 
     async function bukaHalamanAdminPemdes() {
-      bukaPanel("halaman-admin-pemdes", true, muatDatabasePemdesDanLupaSandi);
+      bukaPanel("halaman-admin-pemdes", true, muatDatabasePemdes);
       document.getElementById("admin-pemdes-pesan").classList.add("tersembunyi");
-      await muatDatabasePemdesDanLupaSandi();
+      await muatDatabasePemdes();
     }
 
     function kembaliDariGPS() {
@@ -2481,150 +2163,14 @@
       gpsTerakhir = null;
       riwayatNavigasi = [];
       hentikanPantauGPS();
-      tutupModal("modal-lupa-sandi");
-      tutupModal("modal-ubah-sandi");
       tutupModal("modal-form-pemdes");
       tutupModal("modal-peringatan-waktu");
       tutupModal("modal-peringatan-keluar");
       document.getElementById("username").value = "";
-      document.getElementById("kata-sandi").value = "";
-      document.getElementById("pemdes-sandi-pesan").classList.add("tersembunyi");
       const statusLogin = document.getElementById("status-koneksi");
       statusLogin.classList.remove("sukses");
-      statusLogin.textContent =
-        "Anda telah keluar. Masukkan username dan sandi, lalu klik \"Masuk\" atau \"Masuk dengan Sidik Jari\".";
+      statusLogin.textContent = 'Anda telah keluar. Masukkan username Anda, lalu klik "Masuk".';
       bukaPanel("halaman-login", false);
-    }
-
-    /* Modal 1: Lupa Sandi */
-    function bukaModalLupaSandi() {
-      const unameLogin = document.getElementById("username").value.trim();
-      const inpLupa = document.getElementById("lupa-username");
-      if (unameLogin && !inpLupa.value.trim()) {
-        inpLupa.value = unameLogin;
-      }
-      document.getElementById("lupa-sandi-pesan").classList.add("tersembunyi");
-      bukaModal("modal-lupa-sandi");
-    }
-
-    async function kirimPermintaanLupaSandi() {
-      const uname = document.getElementById("lupa-username").value.trim();
-      const catatan = document.getElementById("lupa-catatan").value.trim() || null;
-      const pesanBox = document.getElementById("lupa-sandi-pesan");
-      pesanBox.classList.remove("tersembunyi", "sukses");
-
-      if (!uname) {
-        pesanBox.textContent = "Masukkan username akun terlebih dahulu.";
-        return;
-      }
-
-      pesanBox.textContent = "Mengirim permintaan lupa sandi ke Admin...";
-
-      try {
-        let userIdCocok = null;
-        const cekUser = await fetch(
-          `${baseUrl()}/users?username_login=eq.${encodeURIComponent(uname)}&select=id&limit=1`,
-          { method: "GET", headers: headerDasar() }
-        );
-        if (cekUser.ok) {
-          const uRows = await cekUser.json();
-          if (Array.isArray(uRows) && uRows.length > 0) {
-            userIdCocok = uRows[0].id;
-          }
-        }
-
-        const respon = await fetch(`${baseUrl()}/permintaan_lupa_sandi`, {
-          method: "POST",
-          headers: headerDasar({
-            "Content-Type": "application/json",
-            "Prefer": "return=minimal"
-          }),
-          body: JSON.stringify({
-            user_id: userIdCocok,
-            username_login: uname,
-            catatan,
-            status: "menunggu"
-          })
-        });
-
-        if (!respon.ok) {
-          const teksRespon = await respon.text();
-          pesanBox.textContent = `Gagal mengirim permintaan (${respon.status}): ${teksRespon}`;
-          return;
-        }
-
-        pesanBox.classList.add("sukses");
-        pesanBox.textContent = `Permintaan lupa sandi untuk "${uname}" terkirim ke Admin.`;
-        document.getElementById("lupa-catatan").value = "";
-      } catch (err) {
-        pesanBox.textContent = `Kesalahan mengirim permintaan: ${err.message}`;
-      }
-    }
-
-    /* Modal 2: Ubah Sandi Pemdes */
-    function bukaModalUbahSandi() {
-      document.getElementById("sandi-lama").value = "";
-      document.getElementById("sandi-baru").value = "";
-      document.getElementById("sandi-baru-konfirmasi").value = "";
-      document.getElementById("modal-sandi-pesan").classList.add("tersembunyi");
-      bukaModal("modal-ubah-sandi");
-    }
-
-    async function simpanSandiPemdes() {
-      const pesanBox = document.getElementById("modal-sandi-pesan");
-      const halamanPesan = document.getElementById("pemdes-sandi-pesan");
-      const sandiLama = document.getElementById("sandi-lama").value;
-      const sandiBaru = document.getElementById("sandi-baru").value.trim();
-      const sandiKonf = document.getElementById("sandi-baru-konfirmasi").value.trim();
-
-      pesanBox.classList.remove("tersembunyi", "sukses");
-
-      if (!akunAktif) {
-        pesanBox.textContent = "Sesi akun tidak ditemukan.";
-        return;
-      }
-      const sandiTersimpan = akunAktif.password_login || SANDI_DEFAULT;
-      if (sandiLama !== sandiTersimpan) {
-        pesanBox.textContent = "Sandi saat ini tidak sesuai.";
-        return;
-      }
-      if (sandiBaru.length < 4) {
-        pesanBox.textContent = "Sandi baru minimal 4 karakter.";
-        return;
-      }
-      if (sandiBaru !== sandiKonf) {
-        pesanBox.textContent = "Konfirmasi sandi baru tidak sama.";
-        return;
-      }
-
-      pesanBox.textContent = "Menyimpan sandi baru...";
-
-      try {
-        const respon = await fetch(`${baseUrl()}/users?id=eq.${encodeURIComponent(akunAktif.id)}`, {
-          method: "PATCH",
-          headers: headerDasar({
-            "Content-Type": "application/json",
-            "Prefer": "return=minimal"
-          }),
-          body: JSON.stringify({
-            password_login: sandiBaru
-          })
-        });
-
-        if (!respon.ok) {
-          const teksRespon = await respon.text();
-          pesanBox.textContent = `Gagal mengubah sandi (${respon.status}): ${teksRespon}`;
-          return;
-        }
-
-        akunAktif.password_login = sandiBaru;
-        tutupModal("modal-ubah-sandi");
-        halamanPesan.classList.remove("tersembunyi");
-        halamanPesan.classList.add("sukses");
-        halamanPesan.textContent = "Sandi berhasil diperbarui. Gunakan sandi baru ini pada login berikutnya.";
-      } catch (err) {
-        pesanBox.textContent = `Kesalahan mengubah sandi: ${err.message}`;
-      }
     }
 
     async function muatPengaturanKantor() {
@@ -3508,14 +3054,14 @@
       }
     }
 
-    /* Modal 3: Tambah / Edit Data Pemdes */
+    /* Modal: Tambah / Edit Data Pemdes */
     function bukaModalTambahPemdes() {
       document.getElementById("pemdes-edit-id").value = "";
       document.getElementById("judul-modal-pemdes").textContent = "Tambah Data Pemdes Baru";
       document.getElementById("pemdes-inp-nama").value = "";
       document.getElementById("pemdes-inp-username").value = "";
       document.getElementById("pemdes-inp-jabatan").value = "";
-      document.getElementById("pemdes-inp-sandi").value = SANDI_DEFAULT;
+      document.getElementById("pemdes-inp-foto").value = "";
       document.getElementById("pemdes-inp-role").value = "pemdes";
       document.getElementById("pemdes-inp-operator").value = "false";
       document.getElementById("modal-pemdes-pesan").classList.add("tersembunyi");
@@ -3530,7 +3076,7 @@
       document.getElementById("pemdes-inp-nama").value = u.nama_lengkap || "";
       document.getElementById("pemdes-inp-username").value = u.username_login || "";
       document.getElementById("pemdes-inp-jabatan").value = u.jabatan || "";
-      document.getElementById("pemdes-inp-sandi").value = u.password_login || SANDI_DEFAULT;
+      document.getElementById("pemdes-inp-foto").value = u.foto_url || "";
       document.getElementById("pemdes-inp-role").value = u.role || "pemdes";
       document.getElementById("pemdes-inp-operator").value = u.is_operator ? "true" : "false";
       document.getElementById("modal-pemdes-pesan").classList.add("tersembunyi");
@@ -3544,7 +3090,7 @@
       const nama = document.getElementById("pemdes-inp-nama").value.trim();
       const uname = document.getElementById("pemdes-inp-username").value.trim();
       const jabatan = document.getElementById("pemdes-inp-jabatan").value.trim();
-      const sandi = document.getElementById("pemdes-inp-sandi").value.trim() || SANDI_DEFAULT;
+      const fotoUrl = document.getElementById("pemdes-inp-foto").value.trim() || null;
       const role = document.getElementById("pemdes-inp-role").value;
       const isOperator = document.getElementById("pemdes-inp-operator").value === "true";
 
@@ -3561,7 +3107,7 @@
         nama_lengkap: nama,
         username_login: uname,
         jabatan,
-        password_login: sandi,
+        foto_url: fotoUrl,
         role,
         is_operator: isOperator
       };
@@ -3589,8 +3135,8 @@
         halamanPesan.classList.add("sukses");
         halamanPesan.textContent = editId
           ? `Data "${nama}" berhasil diperbarui.`
-          : `Akun "${nama}" berhasil ditambahkan dengan sandi "${sandi}".`;
-        await muatDatabasePemdesDanLupaSandi();
+          : `Akun "${nama}" berhasil ditambahkan.`;
+        await muatDatabasePemdes();
       } catch (err) {
         pesanBox.textContent = `Kesalahan menyimpan data: ${err.message}`;
       }
@@ -3612,9 +3158,7 @@
           body: JSON.stringify({
             device_id: null,
             device_info: null,
-            device_terdaftar_at: null,
-            webauthn_credential_id: null,
-            webauthn_device_id: null
+            device_terdaftar_at: null
           })
         });
         if (!respon.ok) {
@@ -3622,8 +3166,8 @@
           return;
         }
         pesanBox.classList.add("sukses");
-        pesanBox.textContent = `Kunci perangkat & sidik jari untuk "${u?.nama_lengkap || id}" berhasil dibuka.`;
-        await muatDatabasePemdesDanLupaSandi();
+        pesanBox.textContent = `Kunci perangkat HP untuk "${u?.nama_lengkap || id}" berhasil dibuka.`;
+        await muatDatabasePemdes();
       } catch (err) {
         pesanBox.textContent = `Kesalahan mereset perangkat: ${err.message}`;
       }
@@ -3650,77 +3194,15 @@
         }
         pesanBox.classList.add("sukses");
         pesanBox.textContent = `Data "${u?.nama_lengkap || id}" berhasil dihapus.`;
-        await muatDatabasePemdesDanLupaSandi();
+        await muatDatabasePemdes();
       } catch (err) {
         pesanBox.textContent = `Kesalahan menghapus data: ${err.message}`;
       }
     }
 
-    async function selesaikanPermintaanLupaSandi(reqId) {
-      const kartuEl = document.getElementById(`lupa-item-${reqId}`);
-      try {
-        const respon = await fetch(`${baseUrl()}/permintaan_lupa_sandi?id=eq.${encodeURIComponent(reqId)}`, {
-          method: "PATCH",
-          headers: headerDasar({
-            "Content-Type": "application/json",
-            "Prefer": "return=minimal"
-          }),
-          body: JSON.stringify({
-            status: "selesai",
-            updated_at: new Date().toISOString()
-          })
-        });
-        if (respon.ok) {
-          if (kartuEl) kartuEl.remove();
-          await muatDatabasePemdesDanLupaSandi();
-        }
-      } catch (_) {}
-    }
-
-    async function muatDatabasePemdesDanLupaSandi() {
-      const elLupa = document.getElementById("admin-daftar-lupa-sandi");
+    async function muatDatabasePemdes() {
       const elTabel = document.getElementById("admin-tabel-pemdes");
-
       const users = await muatPetaUsers();
-      const mapByUname = {};
-      users.forEach(u => {
-        if (u.username_login) mapByUname[String(u.username_login).toLowerCase()] = u;
-      });
-
-      try {
-        const resLupa = await fetch(`${baseUrl()}/permintaan_lupa_sandi?status=neq.selesai&order=id.desc`, {
-          method: "GET",
-          headers: headerDasar()
-        });
-        const lupaRows = resLupa.ok ? await resLupa.json() : [];
-        if (!Array.isArray(lupaRows) || lupaRows.length === 0) {
-          elLupa.innerHTML = `<div class="kartu-verif-canva">Tidak ada permintaan lupa sandi yang menunggu.</div>`;
-        } else {
-          elLupa.innerHTML = lupaRows.map(item => {
-            const u = daftarUsersCache[item.user_id] || mapByUname[String(item.username_login || "").toLowerCase()] || {};
-            const sandiSimpan = u.password_login || SANDI_DEFAULT;
-            const namaAsli = u.nama_lengkap || item.username_login;
-            return `
-              <div id="lupa-item-${item.id}" class="kartu-verif-canva">
-                <div class="verif-baris-atas">
-                  <div>
-                    <div class="nama-pemohon">${namaAsli} (${item.username_login})</div>
-                    <div class="jabatan-pemohon">${u.jabatan || "Akun Pemdes"}</div>
-                  </div>
-                  <span class="pil-status-verif" style="background:var(--kuning-bg);color:var(--kuning-teks);">MENUNGGU</span>
-                </div>
-                <div style="margin-top:8px;font-size:13px;color:var(--biru-utama);font-weight:bold;">
-                  Sandi Tersimpan: <span style="background:#e6eefb;padding:2px 8px;border-radius:6px;">${sandiSimpan}</span>
-                </div>
-                ${item.catatan ? `<div class="alasan-pengajuan-teks">Catatan: ${item.catatan}</div>` : ""}
-                <button type="button" class="btn-aksi-mini edit" style="margin-top:10px;" onclick="selesaikanPermintaanLupaSandi(${item.id})">Tandai Terkirim / Selesai</button>
-              </div>
-            `;
-          }).join("");
-        }
-      } catch (err) {
-        elLupa.innerHTML = `<div class="kartu-verif-canva">Gagal memuat permintaan lupa sandi: ${err.message}</div>`;
-      }
 
       if (!users || users.length === 0) {
         elTabel.innerHTML = `<div class="kartu-verif-canva">Belum ada data pada tabel users.</div>`;
@@ -3733,8 +3215,8 @@
             <thead>
               <tr>
                 <th>Nama, Jabatan &amp; User</th>
-                <th>Sandi</th>
-                <th>Kunci HP &amp; Biometrik</th>
+                <th>Foto</th>
+                <th>Status Kunci HP</th>
                 <th>Aksi</th>
               </tr>
             </thead>
@@ -3742,13 +3224,12 @@
               ${users.map(u => {
                 const targetLabel = u.is_operator ? "Op (8)" : "Pemdes (12)";
                 const terkunci = Boolean(u.device_id);
-                const punyaBio = Boolean(u.webauthn_credential_id);
                 const statusHpHtml = terkunci
                   ? `<span class="pil-status-verif diterima" title="${u.device_info || ""}">Terkunci 1 HP</span>`
                   : `<span class="pil-status-verif" style="background:#e2e8f0;color:#475569;">Belum Terkunci</span>`;
-                const bioHtml = punyaBio
-                  ? `<div style="font-size:11px;color:var(--hijau-teks);margin-top:3px;font-weight:bold;">Sidik Jari Aktif</div>`
-                  : `<div style="font-size:11px;color:var(--abu);margin-top:3px;">Belum Sidik Jari</div>`;
+                const fotoStatus = (u.foto_url && /^https?:\/\//i.test(String(u.foto_url).trim()))
+                  ? `<span style="color:var(--hijau-teks);font-weight:bold;">Ada</span>`
+                  : `<span style="color:var(--abu);">Kosong</span>`;
                 return `
                   <tr>
                     <td>
@@ -3756,11 +3237,11 @@
                       <div style="font-size:11px;color:#64748b;">${u.jabatan || "-"} · ${targetLabel}</div>
                       <div style="font-size:11px;color:var(--biru-aksen);">@${u.username_login} (${u.role})</div>
                     </td>
-                    <td style="font-weight:bold;">${u.password_login || SANDI_DEFAULT}</td>
-                    <td>${statusHpHtml}${bioHtml}</td>
+                    <td>${fotoStatus}</td>
+                    <td>${statusHpHtml}</td>
                     <td style="white-space:nowrap;">
                       <button type="button" class="btn-aksi-mini edit" onclick="isiFormEditPemdes(${u.id})">Edit</button>
-                      ${(terkunci || punyaBio) ? `<button type="button" class="btn-aksi-mini reset" onclick="resetPerangkatPemdes(${u.id})">Reset HP</button>` : ""}
+                      ${terkunci ? `<button type="button" class="btn-aksi-mini reset" onclick="resetPerangkatPemdes(${u.id})">Reset HP</button>` : ""}
                       <button type="button" class="btn-aksi-mini hapus" onclick="hapusDataPemdes(${u.id})">Hapus</button>
                     </td>
                   </tr>
@@ -3776,16 +3257,11 @@
       const kotakHasil = document.getElementById("status-koneksi");
       const btn = document.getElementById("btn-cek");
       const uname = document.getElementById("username").value.trim();
-      const sandiInput = document.getElementById("kata-sandi").value.trim();
 
       kotakHasil.classList.remove("sukses");
 
       if (!uname) {
         kotakHasil.textContent = "Silakan isi Username Login terlebih dahulu.";
-        return;
-      }
-      if (!sandiInput) {
-        kotakHasil.textContent = "Silakan isi Kata Sandi terlebih dahulu (sandi default awal: 123456).";
         return;
       }
 
@@ -3821,14 +3297,6 @@
         }
 
         const userRow = data[0];
-        const sandiBenar = userRow.password_login || SANDI_DEFAULT;
-
-        if (sandiInput !== sandiBenar) {
-          kotakHasil.textContent =
-            `Kata sandi salah untuk username "${uname}". Klik "Lupa Sandi?" jika membutuhkan bantuan Admin.`;
-          return;
-        }
-
         await selesaikanLoginSukses(userRow, uname, kotakHasil);
       } catch (err) {
         kotakHasil.textContent = `Kesalahan saat menghubungi Supabase: ${err.message}`;
