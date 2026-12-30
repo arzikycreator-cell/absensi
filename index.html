@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Absensi Perangkat Desa — V3</title>
+  <title>Absensi Perangkat Desa — V4</title>
   <style>
     :root {
       --biru-utama: #082f63;
@@ -56,6 +56,8 @@
       justify-content: center;
       box-shadow: 0 8px 20px rgba(4, 20, 44, 0.28);
       border: none;
+      position: relative;
+      overflow: hidden;
     }
     .logo-absensi img {
       width: 100%;
@@ -63,6 +65,15 @@
       object-fit: contain;
       border-radius: 50%;
       display: block;
+      position: relative;
+      z-index: 2;
+    }
+    .logo-fallback-svg {
+      width: 88px;
+      height: 88px;
+      display: block;
+      position: relative;
+      z-index: 1;
     }
     .login-hero h2 {
       margin: 0 0 6px;
@@ -854,14 +865,20 @@
     .kartu-tiga-stat {
       background: var(--putih);
       border-radius: 16px;
-      padding: 14px 8px;
+      padding: 13px 6px;
       text-align: center;
       box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      min-width: 0;
     }
     .kartu-tiga-stat .angka {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: bold;
-      line-height: 1.2;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .kartu-tiga-stat.rekap-ringkas .angka {
+      font-size: 17px;
+      line-height: 1.3;
     }
     .kartu-tiga-stat .angka.kuning {
       color: #a16207;
@@ -877,7 +894,7 @@
     }
     .kartu-tiga-stat .label {
       margin-top: 4px;
-      font-size: 12px;
+      font-size: 11px;
       color: var(--abu);
     }
     .judul-seksi-canva {
@@ -1270,11 +1287,27 @@
 </head>
 <body>
 
-  <!-- HALAMAN 1: LOGIN (TANPA SANDI & SIDIK JARI) -->
+  <!-- HALAMAN 1: LOGIN -->
   <div id="halaman-login" class="login-wrap">
     <div class="login-hero">
       <div class="logo-absensi" aria-label="Logo Absensi Desa">
         <img src="logo-pemdes.png" alt="Logo Absensi Desa" onerror="this.style.display='none';" />
+        <svg class="logo-fallback-svg" viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="48" cy="48" r="44" fill="#ffffff" stroke="#082f63" stroke-width="5"/>
+          <path d="M12 58C22 46 36 44 48 50C60 44 74 46 84 58C76 74 63 83 48 83C33 83 20 74 12 58Z" fill="#dcfce7"/>
+          <path d="M48 16V26" stroke="#475569" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="48" y="16" width="14" height="5" fill="#dc2626"/>
+          <rect x="48" y="21" width="14" height="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="0.6"/>
+          <path d="M27 45L48 25L69 45H27Z" fill="#dc2626"/>
+          <rect x="33" y="45" width="30" height="19" rx="2" fill="#b45309"/>
+          <rect x="44" y="51" width="8" height="13" fill="#78350f"/>
+          <rect x="52" y="29" width="22" height="28" rx="4" fill="#ffffff" stroke="#082f63" stroke-width="2.5"/>
+          <path d="M57 38L60 41L65 35" stroke="#15803d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M57 46H69" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+          <path d="M57 51H66" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="69" cy="54" r="11" fill="#ffffff" stroke="#082f63" stroke-width="2.5"/>
+          <path d="M69 48.5V54L73 56.5" stroke="#082f63" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
       </div>
       <h2>Absensi Perangkat Desa</h2>
       <p>Masuk untuk mencatat kehadiran harian Anda.</p>
@@ -1314,7 +1347,6 @@
     </div>
 
     <div class="beranda-body">
-      <!-- Foto Profil & Biodata Lengkap Pemdes -->
       <div class="kartu-biodata-profil">
         <div id="pemdes-foto-profil" class="foto-profil-bingkai" aria-label="Foto Profil Pemdes">PD</div>
         <div class="biodata-detail">
@@ -1614,15 +1646,15 @@
       </div>
 
       <div class="tiga-ringkasan" style="margin-top:14px;">
-        <div class="kartu-tiga-stat">
+        <div class="kartu-tiga-stat rekap-ringkas">
           <div id="rekap-stat-jumlah-pemdes" class="angka biru">0</div>
           <div class="label">Perangkat Desa</div>
         </div>
-        <div class="kartu-tiga-stat">
+        <div class="kartu-tiga-stat rekap-ringkas">
           <div id="rekap-stat-memenuhi" class="angka hijau">0</div>
           <div class="label">Memenuhi Target</div>
         </div>
-        <div class="kartu-tiga-stat">
+        <div class="kartu-tiga-stat rekap-ringkas">
           <div id="rekap-stat-total-denda" class="angka merah">Rp0</div>
           <div class="label">Total Denda</div>
         </div>
@@ -1739,7 +1771,8 @@
 
     const KANTOR_DEFAULT = { lat: 0.506457, lng: 120.960255, normal: 35, cadangan: 70 };
     const TARIF_DENDA_DEFAULT = 80000;
-    const STORAGE_DEVICE_KEY = "pemdes_v3_device_id";
+    const STORAGE_DEVICE_KEY = "pemdes_v4_device_id";
+    const STORAGE_FOTO_MAP_KEY = "pemdes_v4_foto_map";
 
     let pengaturanKantor = { ...KANTOR_DEFAULT };
     let akunAktif = null;
@@ -1763,6 +1796,35 @@
         "Accept": "application/json",
         ...extra
       };
+    }
+
+    function ambilPetaFotoLokal() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_FOTO_MAP_KEY) || "{}");
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function simpanFotoLokal(userId, uname, fotoUrl) {
+      try {
+        const peta = ambilPetaFotoLokal();
+        if (userId) peta[`id_${userId}`] = fotoUrl || "";
+        if (uname) peta[`u_${String(uname).toLowerCase()}`] = fotoUrl || "";
+        localStorage.setItem(STORAGE_FOTO_MAP_KEY, JSON.stringify(peta));
+      } catch (_) {}
+    }
+
+    function getFotoEfektifUser(userRow) {
+      if (!userRow) return "";
+      if (userRow.foto_url && /^https?:\/\//i.test(String(userRow.foto_url).trim())) {
+        return String(userRow.foto_url).trim();
+      }
+      const peta = ambilPetaFotoLokal();
+      const dariId = userRow.id ? peta[`id_${userRow.id}`] : "";
+      const dariUname = userRow.username_login ? peta[`u_${String(userRow.username_login).toLowerCase()}`] : "";
+      const lokal = dariId || dariUname || "";
+      return /^https?:\/\//i.test(lokal) ? lokal : "";
     }
 
     function getBulanAktifWITA() {
@@ -1832,8 +1894,9 @@
         .map(bag => bag[0].toUpperCase())
         .join("") || "PD";
 
-      if (userRow.foto_url && /^https?:\/\//i.test(String(userRow.foto_url).trim())) {
-        bingkai.innerHTML = `<img src="${String(userRow.foto_url).trim().replace(/"/g, "&quot;")}" alt="Foto ${nama.replace(/"/g, "&quot;")}" onerror="this.parentElement.textContent='${inisial}'" />`;
+      const fotoEfektif = getFotoEfektifUser(userRow);
+      if (fotoEfektif) {
+        bingkai.innerHTML = `<img src="${fotoEfektif.replace(/"/g, "&quot;")}" alt="Foto ${nama.replace(/"/g, "&quot;")}" onerror="this.parentElement.textContent='${inisial}'" />`;
       } else {
         bingkai.textContent = inisial;
       }
@@ -2665,6 +2728,8 @@
         if (Array.isArray(rows)) {
           const map = {};
           rows.forEach(u => {
+            const fotoLokal = getFotoEfektifUser(u);
+            if (fotoLokal) u.foto_url = fotoLokal;
             map[u.id] = u;
           });
           daftarUsersCache = map;
@@ -3076,7 +3141,7 @@
       document.getElementById("pemdes-inp-nama").value = u.nama_lengkap || "";
       document.getElementById("pemdes-inp-username").value = u.username_login || "";
       document.getElementById("pemdes-inp-jabatan").value = u.jabatan || "";
-      document.getElementById("pemdes-inp-foto").value = u.foto_url || "";
+      document.getElementById("pemdes-inp-foto").value = getFotoEfektifUser(u);
       document.getElementById("pemdes-inp-role").value = u.role || "pemdes";
       document.getElementById("pemdes-inp-operator").value = u.is_operator ? "true" : "false";
       document.getElementById("modal-pemdes-pesan").classList.add("tersembunyi");
@@ -3090,7 +3155,7 @@
       const nama = document.getElementById("pemdes-inp-nama").value.trim();
       const uname = document.getElementById("pemdes-inp-username").value.trim();
       const jabatan = document.getElementById("pemdes-inp-jabatan").value.trim();
-      const fotoUrl = document.getElementById("pemdes-inp-foto").value.trim() || null;
+      const fotoUrl = document.getElementById("pemdes-inp-foto").value.trim();
       const role = document.getElementById("pemdes-inp-role").value;
       const isOperator = document.getElementById("pemdes-inp-operator").value === "true";
 
@@ -3107,7 +3172,6 @@
         nama_lengkap: nama,
         username_login: uname,
         jabatan,
-        foto_url: fotoUrl,
         role,
         is_operator: isOperator
       };
@@ -3128,6 +3192,24 @@
           const teksRespon = await respon.text();
           pesanBox.textContent = `Gagal menyimpan data (${respon.status}): ${teksRespon}`;
           return;
+        }
+
+        simpanFotoLokal(editId || null, uname, fotoUrl);
+
+        if (fotoUrl && /^https?:\/\//i.test(fotoUrl)) {
+          try {
+            const filterFoto = editId
+              ? `id=eq.${encodeURIComponent(editId)}`
+              : `username_login=eq.${encodeURIComponent(uname)}`;
+            await fetch(`${baseUrl()}/users?${filterFoto}`, {
+              method: "PATCH",
+              headers: headerDasar({
+                "Content-Type": "application/json",
+                "Prefer": "return=minimal"
+              }),
+              body: JSON.stringify({ foto_url: fotoUrl })
+            });
+          } catch (_) {}
         }
 
         tutupModal("modal-form-pemdes");
@@ -3227,7 +3309,8 @@
                 const statusHpHtml = terkunci
                   ? `<span class="pil-status-verif diterima" title="${u.device_info || ""}">Terkunci 1 HP</span>`
                   : `<span class="pil-status-verif" style="background:#e2e8f0;color:#475569;">Belum Terkunci</span>`;
-                const fotoStatus = (u.foto_url && /^https?:\/\//i.test(String(u.foto_url).trim()))
+                const fotoEfektif = getFotoEfektifUser(u);
+                const fotoStatus = fotoEfektif
                   ? `<span style="color:var(--hijau-teks);font-weight:bold;">Ada</span>`
                   : `<span style="color:var(--abu);">Kosong</span>`;
                 return `
@@ -3297,6 +3380,8 @@
         }
 
         const userRow = data[0];
+        const fotoLokal = getFotoEfektifUser(userRow);
+        if (fotoLokal) userRow.foto_url = fotoLokal;
         await selesaikanLoginSukses(userRow, uname, kotakHasil);
       } catch (err) {
         kotakHasil.textContent = `Kesalahan saat menghubungi Supabase: ${err.message}`;
