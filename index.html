@@ -1367,12 +1367,11 @@
         <div class="track-progres">
           <div id="pemdes-progres-bar" class="isi-progres"></div>
         </div>
-        <div class="catatan-target">Target 12 kali untuk perangkat desa, 8 kali untuk operator.</div>
       </div>
 
       <div class="aksi-utama-grid">
-        <button type="button" class="btn-aksi-gps" onclick="bukaHalamanGPS('halaman-pemdes')">Absen Masuk / Pulang<br />GPS</button>
-        <button type="button" class="btn-aksi-izin" onclick="bukaHalamanIzin()">Ajukan Izin / Cuti</button>
+        <button type="button" class="btn-aksi-gps" onclick="bukaHalamanGPS('halaman-pemdes')">ABSENSI</button>
+        <button type="button" class="btn-aksi-izin" onclick="bukaHalamanIzin()">AJUKAN IZIN/CUTI</button>
       </div>
 
       <div class="kartu-verif">
@@ -1454,7 +1453,7 @@
       <div class="aturan-waktu-box">
         <div class="judul-aturan">Aturan Waktu</div>
         <div class="baris-waktu">Absen Masuk: 08:00–08:30 WITA</div>
-        <div class="baris-waktu">Absen Pulang: 14:45–15:15 WITA (otomatis terverifikasi setelah 15:15 WITA)</div>
+        <div class="baris-waktu">Absen Pulang: 14:45–15:15 WITA</div>
         <div class="catatan-wajib">Wajib berada di radius kantor desa.</div>
       </div>
 
@@ -1476,10 +1475,6 @@
         <div class="baris-meta">
           <span class="meta-kiri">Jam Pulang</span>
           <span id="catatan-jam-pulang" class="meta-kanan">Belum absen</span>
-        </div>
-        <div class="baris-meta">
-          <span class="meta-kiri">Jarak</span>
-          <span id="catatan-jarak" class="meta-kanan">-</span>
         </div>
       </div>
     </div>
@@ -1749,8 +1744,8 @@
           <div>
             <label for="pemdes-inp-operator">Kategori Target</label>
             <select id="pemdes-inp-operator" class="input-canva">
-              <option value="false">Perangkat Desa (Target 12)</option>
-              <option value="true">Operator (Target 8)</option>
+              <option value="false">Perangkat Desa</option>
+              <option value="true">Operator</option>
             </select>
           </div>
         </div>
@@ -2420,9 +2415,9 @@
       const cekWaktu = evaluasiWaktuAbsen(tipe);
       if (!cekWaktu.diizinkan) {
         if (tipe === "masuk") {
-          tampilkanPeringatanWaktu('"Absen Masuk DITOLAK" hanya dapat dilakukan pukul 08:00–08:30 WITA');
+          tampilkanPeringatanWaktu('Absen Masuk hanya dapat dilakukan pukul 08:00–08:30 WITA');
         } else {
-          tampilkanPeringatanWaktu('"Absen Pulang DITOLAK" hanya dapat dilakukan mulai pukul 14:45 WITA');
+          tampilkanPeringatanWaktu('Absen Pulang hanya dapat dilakukan mulai pukul 14:45 WITA');
         }
         return;
       }
