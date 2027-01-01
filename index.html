@@ -250,6 +250,74 @@
       border-radius: 16px;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
     }
+    .kartu-jadwal-piket {
+      background: var(--putih);
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+      border: 1px solid #eef2f6;
+    }
+    .jadwal-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .pil-status-piket {
+      font-size: 11px;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--biru-muda);
+      color: var(--biru-utama);
+    }
+    .pil-status-piket.hari-ini {
+      background: var(--hijau-bg);
+      color: var(--hijau-teks);
+    }
+    .pil-status-piket.libur {
+      background: var(--merah-bg);
+      color: var(--merah-teks);
+    }
+    .jadwal-hari-teks {
+      margin-top: 8px;
+      font-size: 15px;
+      font-weight: bold;
+      color: var(--teks);
+    }
+    .jadwal-catatan-kecil {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--abu);
+    }
+    .grid-hari-piket {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .opsi-hari-piket {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: bold;
+      color: #1e293b;
+      cursor: pointer;
+      user-select: none;
+    }
+    .opsi-hari-piket input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+      padding: 0;
+      cursor: pointer;
+    }
     .progres-label {
       font-size: 12px;
       color: var(--abu);
@@ -289,11 +357,6 @@
       background: var(--biru-utama);
       border-radius: 999px;
       transition: width 0.25s ease;
-    }
-    .catatan-target {
-      margin-top: 8px;
-      font-size: 11px;
-      color: var(--abu);
     }
     .aksi-utama-grid {
       display: grid;
@@ -437,18 +500,18 @@
       padding: 10px 16px;
       gap: 10px;
     }
-    .nav-bawah-canva.tiga-tab {
-      grid-template-columns: 1fr 1fr 1fr;
-      padding: 10px 10px;
-      gap: 6px;
+    .nav-bawah-canva.empat-tab {
+      grid-template-columns: repeat(4, 1fr);
+      padding: 10px 8px;
+      gap: 4px;
     }
     .btn-nav-tab {
       background: transparent;
       color: var(--abu);
       margin-top: 0;
-      padding: 10px 8px;
+      padding: 10px 6px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: bold;
     }
     .btn-nav-tab.aktif {
@@ -655,6 +718,7 @@
       align-items: center;
       font-size: 14px;
       padding: 5px 0;
+      gap: 8px;
     }
     .meta-kiri {
       color: var(--abu);
@@ -802,9 +866,9 @@
       color: var(--kuning-teks);
     }
 
-    /* Halaman 5, 6 & 7: Admin */
+    /* Halaman 5, 6, 7 & 8: Admin */
     .admin-canva-wrap {
-      max-width: 500px;
+      max-width: 520px;
       margin: 0 auto 20px;
       background: #f8fafc;
       border-radius: 22px;
@@ -1046,6 +1110,10 @@
       background: var(--merah-bg);
       color: var(--merah-teks);
     }
+    .pil-status-verif.luar-piket {
+      background: var(--kuning-bg);
+      color: var(--kuning-teks);
+    }
     .info-tutup-biru-canva {
       background: var(--biru-muda);
       color: #1e293b;
@@ -1110,6 +1178,24 @@
     .btn-aksi-mini.hapus {
       background: var(--merah-bg);
       color: var(--merah-teks);
+    }
+    .kartu-pengaturan {
+      background: var(--putih);
+      border-radius: 18px;
+      padding: 16px;
+      margin-top: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+    .kartu-pengaturan.atas {
+      margin-top: -28px;
+    }
+    .subjudul-pengaturan {
+      font-size: 14px;
+      font-weight: bold;
+      color: var(--biru-utama);
+      margin: 0 0 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--garis);
     }
 
     /* Komponen Modal / Dialog Box */
@@ -1294,13 +1380,13 @@
 
     <div class="jam-kerja-box">
       <div class="judul-jam">Jam Kerja (Senin–Jumat)</div>
-      <div class="isi-jam">
-        Masuk 08:00 WITA<br />
-        Pulang 15:00 WITA
+      <div id="login-info-jam" class="isi-jam">
+        Masuk 08:00–08:30 WITA<br />
+        Pulang 14:45–15:15 WITA
       </div>
     </div>
 
-    <div class="footer-desa">@Copyright Pemdes Margapura - V01</div>
+    <div class="footer-desa">@Copyright Pemdes Margapura - V02</div>
   </div>
 
   <!-- HALAMAN 2: BERANDA PEMDES -->
@@ -1312,7 +1398,7 @@
           <h2 id="pemdes-nama" class="nama-pemdes">-</h2>
           <div id="pemdes-jabatan" class="sub-pemdes">-</div>
         </div>
-        <div id="pemdes-periode-badge" class="lencana-bulan">Desember 2026</div>
+        <div id="pemdes-periode-badge" class="lencana-bulan">Januari 2027</div>
       </div>
     </div>
 
@@ -1337,6 +1423,15 @@
         <div class="track-progres">
           <div id="pemdes-progres-bar" class="isi-progres"></div>
         </div>
+      </div>
+
+      <div class="kartu-jadwal-piket">
+        <div class="jadwal-header-row">
+          <div class="progres-label">Jadwal Piket Saya</div>
+          <span id="pemdes-badge-piket-hari-ini" class="pil-status-piket">Memuat jadwal...</span>
+        </div>
+        <div id="pemdes-jadwal-hari" class="jadwal-hari-teks">Belum diatur</div>
+        <div id="pemdes-jadwal-info" class="jadwal-catatan-kecil">Menyesuaikan jadwal piket dari Admin.</div>
       </div>
 
       <div class="aksi-utama-grid">
@@ -1376,7 +1471,7 @@
           </div>
         </div>
         <div class="baris-denda-ringkas">
-          <span style="color:var(--abu);">Denda (Rp80.000/kurang)</span>
+          <span id="pemdes-label-tarif-denda" style="color:var(--abu);">Denda (Rp80.000/kurang)</span>
           <span id="pemdes-stat-denda" class="sub-denda">Estimasi denda Rp0</span>
         </div>
       </div>
@@ -1422,9 +1517,9 @@
 
       <div class="aturan-waktu-box">
         <div class="judul-aturan">Aturan Waktu</div>
-        <div class="baris-waktu">Absen Masuk: 08:00–08:30 WITA</div>
-        <div class="baris-waktu">Absen Pulang: 14:45–15:15 WITA</div>
-        <div class="catatan-wajib">Wajib berada di radius kantor desa.</div>
+        <div id="gps-info-jam-masuk" class="baris-waktu">Absen Masuk: 08:00–08:30 WITA</div>
+        <div id="gps-info-jam-pulang" class="baris-waktu">Absen Pulang: 14:45–15:15 WITA</div>
+        <div id="gps-info-status-libur" class="catatan-wajib">Wajib berada di radius kantor desa.</div>
       </div>
 
       <button type="button" class="btn-absen-masuk" onclick="kirimAbsensi('masuk')">Absen Masuk</button>
@@ -1445,6 +1540,10 @@
         <div class="baris-meta">
           <span class="meta-kiri">Jam Pulang</span>
           <span id="catatan-jam-pulang" class="meta-kanan">Belum absen</span>
+        </div>
+        <div class="baris-meta">
+          <span class="meta-kiri">Status Piket</span>
+          <span id="catatan-status-piket" class="meta-kanan">-</span>
         </div>
       </div>
     </div>
@@ -1585,10 +1684,11 @@
       <button type="button" class="keluar" onclick="mintaKonfirmasiKeluar()">Keluar</button>
     </div>
 
-    <div class="nav-bawah-canva tiga-tab">
+    <div class="nav-bawah-canva empat-tab">
       <button type="button" class="btn-nav-tab aktif" onclick="bukaHalamanAdminPersetujuan()">Persetujuan</button>
       <button type="button" class="btn-nav-tab" onclick="bukaHalamanAdminRekap()">Rekap</button>
       <button type="button" class="btn-nav-tab" onclick="bukaHalamanAdminPemdes()">Pemdes</button>
+      <button type="button" class="btn-nav-tab" onclick="bukaHalamanAdminPengaturan()">Pengaturan</button>
     </div>
   </div>
 
@@ -1605,7 +1705,7 @@
     <div class="admin-canva-body">
       <div class="filter-periode-kartu">
         <select id="admin-periode-select" class="select-periode-canva" onchange="muatRekapAdmin()">
-          <option value="2026-12">Desember 2026</option>
+          <option value="2027-01">Januari 2027</option>
         </select>
         <button type="button" class="btn-tampilkan-canva" onclick="muatRekapAdmin()">Tampilkan</button>
       </div>
@@ -1630,8 +1730,7 @@
       <div class="info-tutup-biru-canva">
         <div class="judul-info">Informasi Tutup Buku Otomatis</div>
         <div id="admin-info-tutup-teks">
-          Tanggal tutup buku: 31 Desember 2026 (tanggal terakhir bulan berjalan).<br />
-          <strong>Denda Rp80.000 per selisih kekurangan.</strong>
+          Denda dibedakan berdasarkan kategori (Perangkat Desa / Operator).
         </div>
       </div>
 
@@ -1645,10 +1744,11 @@
       <button type="button" class="keluar" onclick="mintaKonfirmasiKeluar()">Keluar</button>
     </div>
 
-    <div class="nav-bawah-canva tiga-tab">
+    <div class="nav-bawah-canva empat-tab">
       <button type="button" class="btn-nav-tab" onclick="bukaHalamanAdminPersetujuan()">Persetujuan</button>
       <button type="button" class="btn-nav-tab aktif" onclick="bukaHalamanAdminRekap()">Rekap</button>
       <button type="button" class="btn-nav-tab" onclick="bukaHalamanAdminPemdes()">Pemdes</button>
+      <button type="button" class="btn-nav-tab" onclick="bukaHalamanAdminPengaturan()">Pengaturan</button>
     </div>
   </div>
 
@@ -1657,7 +1757,7 @@
     <div class="admin-canva-header">
       <div>
         <h2>Database Pemdes</h2>
-        <div class="sub-admin">Daftar Akun, Foto Profil &amp; Kunci 1 HP</div>
+        <div class="sub-admin">Daftar Akun, Foto Profil, Piket &amp; Kunci 1 HP</div>
       </div>
       <span id="admin-pemdes-badge" class="pil-admin-putih">Admin</span>
     </div>
@@ -1674,10 +1774,128 @@
       <button type="button" class="keluar" onclick="mintaKonfirmasiKeluar()">Keluar</button>
     </div>
 
-    <div class="nav-bawah-canva tiga-tab">
+    <div class="nav-bawah-canva empat-tab">
       <button type="button" class="btn-nav-tab" onclick="bukaHalamanAdminPersetujuan()">Persetujuan</button>
       <button type="button" class="btn-nav-tab" onclick="bukaHalamanAdminRekap()">Rekap</button>
       <button type="button" class="btn-nav-tab aktif" onclick="bukaHalamanAdminPemdes()">Pemdes</button>
+      <button type="button" class="btn-nav-tab" onclick="bukaHalamanAdminPengaturan()">Pengaturan</button>
+    </div>
+  </div>
+
+  <!-- HALAMAN 8: ADMIN — PENGATURAN SISTEM & HARI LIBUR -->
+  <div id="halaman-admin-pengaturan" class="admin-canva-wrap tersembunyi">
+    <div class="admin-canva-header">
+      <div>
+        <h2>Pengaturan Sistem</h2>
+        <div class="sub-admin">Lokasi, Jam, Target, Denda &amp; Kalender Libur</div>
+      </div>
+      <span id="admin-pengaturan-badge" class="pil-admin-putih">Admin</span>
+    </div>
+
+    <div class="admin-canva-body">
+      <div class="kartu-pengaturan atas">
+        <div class="subjudul-pengaturan">Koordinat &amp; Radius Kantor Desa</div>
+        <div class="baris2">
+          <div>
+            <label for="set-lat" style="margin-top:4px;">Latitude Kantor</label>
+            <input id="set-lat" class="input-canva" type="number" step="any" />
+          </div>
+          <div>
+            <label for="set-lng" style="margin-top:4px;">Longitude Kantor</label>
+            <input id="set-lng" class="input-canva" type="number" step="any" />
+          </div>
+        </div>
+        <div class="baris2">
+          <div>
+            <label for="set-radius-normal">Radius Normal (m)</label>
+            <input id="set-radius-normal" class="input-canva" type="number" min="1" />
+          </div>
+          <div>
+            <label for="set-radius-cadangan">Radius Cadangan (m)</label>
+            <input id="set-radius-cadangan" class="input-canva" type="number" min="1" />
+          </div>
+        </div>
+
+        <div class="subjudul-pengaturan" style="margin-top:16px;">Jam Absen (WITA)</div>
+        <div class="baris2">
+          <div>
+            <label for="set-masuk-mulai" style="margin-top:4px;">Masuk Mulai</label>
+            <input id="set-masuk-mulai" class="input-canva" type="time" />
+          </div>
+          <div>
+            <label for="set-masuk-selesai" style="margin-top:4px;">Masuk Selesai</label>
+            <input id="set-masuk-selesai" class="input-canva" type="time" />
+          </div>
+        </div>
+        <div class="baris2">
+          <div>
+            <label for="set-pulang-mulai">Pulang Mulai</label>
+            <input id="set-pulang-mulai" class="input-canva" type="time" />
+          </div>
+          <div>
+            <label for="set-pulang-selesai">Pulang Selesai</label>
+            <input id="set-pulang-selesai" class="input-canva" type="time" />
+          </div>
+        </div>
+
+        <div class="subjudul-pengaturan" style="margin-top:16px;">Target Bulanan &amp; Tarif Denda</div>
+        <div class="baris2">
+          <div>
+            <label for="set-target-pemdes" style="margin-top:4px;">Target Pemdes</label>
+            <input id="set-target-pemdes" class="input-canva" type="number" min="1" />
+          </div>
+          <div>
+            <label for="set-target-operator" style="margin-top:4px;">Target Operator</label>
+            <input id="set-target-operator" class="input-canva" type="number" min="1" />
+          </div>
+        </div>
+        <div class="baris2">
+          <div>
+            <label for="set-denda-pemdes">Denda Pemdes (Rp)</label>
+            <input id="set-denda-pemdes" class="input-canva" type="number" min="0" step="1000" />
+          </div>
+          <div>
+            <label for="set-denda-operator">Denda Operator (Rp)</label>
+            <input id="set-denda-operator" class="input-canva" type="number" min="0" step="1000" />
+          </div>
+        </div>
+
+        <button type="button" style="border-radius:12px;margin-top:14px;" onclick="simpanPengaturanSistem()">Simpan Pengaturan Sistem</button>
+        <div id="pengaturan-pesan" class="hasil tersembunyi"></div>
+      </div>
+
+      <div class="kartu-pengaturan">
+        <div class="subjudul-pengaturan">Kelola Hari Libur &amp; Cuti Bersama</div>
+        <div class="baris2">
+          <div>
+            <label for="libur-tgl" style="margin-top:4px;">Tanggal</label>
+            <input id="libur-tgl" class="input-canva" type="date" />
+          </div>
+          <div>
+            <label for="libur-jenis" style="margin-top:4px;">Jenis</label>
+            <select id="libur-jenis" class="input-canva">
+              <option value="nasional">Libur Nasional</option>
+              <option value="cuti_bersama">Cuti Bersama</option>
+              <option value="desa">Libur Desa</option>
+            </select>
+          </div>
+        </div>
+        <label for="libur-ket">Keterangan</label>
+        <input id="libur-ket" class="input-canva" placeholder="Contoh: Tahun Baru / Cuti Bersama" />
+        <button type="button" style="border-radius:12px;margin-top:10px;" onclick="tambahHariLiburAdmin()">+ Tambah Hari Libur</button>
+        <div id="libur-pesan" class="hasil tersembunyi"></div>
+
+        <div id="tabel-hari-libur" style="margin-top:12px;">Memuat daftar hari libur...</div>
+      </div>
+
+      <button type="button" class="keluar" onclick="mintaKonfirmasiKeluar()">Keluar</button>
+    </div>
+
+    <div class="nav-bawah-canva empat-tab">
+      <button type="button" class="btn-nav-tab" onclick="bukaHalamanAdminPersetujuan()">Persetujuan</button>
+      <button type="button" class="btn-nav-tab" onclick="bukaHalamanAdminRekap()">Rekap</button>
+      <button type="button" class="btn-nav-tab" onclick="bukaHalamanAdminPemdes()">Pemdes</button>
+      <button type="button" class="btn-nav-tab aktif" onclick="bukaHalamanAdminPengaturan()">Pengaturan</button>
     </div>
   </div>
 
@@ -1720,6 +1938,15 @@
           </div>
         </div>
 
+        <label>Jadwal Hari Piket (Senin–Jumat)</label>
+        <div class="grid-hari-piket" id="pemdes-grup-hari-piket">
+          <label class="opsi-hari-piket"><input type="checkbox" class="chk-hari-piket" value="Senin" /> Senin</label>
+          <label class="opsi-hari-piket"><input type="checkbox" class="chk-hari-piket" value="Selasa" /> Selasa</label>
+          <label class="opsi-hari-piket"><input type="checkbox" class="chk-hari-piket" value="Rabu" /> Rabu</label>
+          <label class="opsi-hari-piket"><input type="checkbox" class="chk-hari-piket" value="Kamis" /> Kamis</label>
+          <label class="opsi-hari-piket"><input type="checkbox" class="chk-hari-piket" value="Jumat" /> Jumat</label>
+        </div>
+
         <div id="modal-pemdes-pesan" class="hasil tersembunyi"></div>
 
         <div class="baris2" style="margin-top:14px;">
@@ -1734,12 +1961,26 @@
     const API_REST_URL = "https://hxroygqibqreucbezwoh.supabase.co/rest/v1/";
     const PUBLISHABLE_KEY = "sb_publishable_CLQAgyZmCwjRgOcchasfLw_mssgO-c4";
 
-    const KANTOR_DEFAULT = { lat: 0.506457, lng: 120.960255, normal: 35, cadangan: 70 };
-    const TARIF_DENDA_DEFAULT = 80000;
     const STORAGE_DEVICE_KEY = "pemdes_v4_device_id";
     const STORAGE_FOTO_MAP_KEY = "pemdes_v4_foto_map";
+    const URUTAN_HARI_PIKET = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat"];
 
-    let pengaturanKantor = { ...KANTOR_DEFAULT };
+    let pengaturanSistem = {
+      id: null,
+      lat: 0.506457,
+      lng: 120.960255,
+      normal: 35,
+      cadangan: 70,
+      jam_masuk_mulai: "08:00",
+      jam_masuk_selesai: "08:30",
+      jam_pulang_mulai: "14:45",
+      jam_pulang_selesai: "15:15",
+      target_pemdes: 12,
+      target_operator: 8,
+      denda_pemdes: 80000,
+      denda_operator: 30000
+    };
+
     let akunAktif = null;
     let halamanSebelumnya = "halaman-pemdes";
     let gpsTerakhir = null;
@@ -1749,6 +1990,8 @@
     let pengamanBackTerpasang = false;
     let riwayatNavigasi = [];
     let sedangMundurHistory = false;
+    let petaJadwalPiketCache = {};
+    let cacheHariLibur = {};
 
     function baseUrl() {
       return API_REST_URL.replace(/\/+$/, "");
@@ -1761,6 +2004,244 @@
         "Accept": "application/json",
         ...extra
       };
+    }
+
+    function getTargetUser(userRow) {
+      return userRow?.is_operator
+        ? Number(pengaturanSistem.target_operator || 8)
+        : Number(pengaturanSistem.target_pemdes || 12);
+    }
+
+    function getTarifDendaUser(userRow) {
+      return userRow?.is_operator
+        ? Number(pengaturanSistem.denda_operator || 30000)
+        : Number(pengaturanSistem.denda_pemdes || 80000);
+    }
+
+    function jamToMenit(hhmm) {
+      const [h, m] = String(hhmm || "00:00").slice(0, 5).split(":").map(Number);
+      return (h || 0) * 60 + (m || 0);
+    }
+
+    function terapkanLabelPengaturanKeUI() {
+      const { normal, cadangan, jam_masuk_mulai, jam_masuk_selesai, jam_pulang_mulai, jam_pulang_selesai } = pengaturanSistem;
+      const elLoginJam = document.getElementById("login-info-jam");
+      if (elLoginJam) {
+        elLoginJam.innerHTML = `Masuk ${jam_masuk_mulai}–${jam_masuk_selesai} WITA<br />Pulang ${jam_pulang_mulai}–${jam_pulang_selesai} WITA`;
+      }
+      const el35 = document.getElementById("gps-label-35");
+      const el70 = document.getElementById("gps-label-70");
+      if (el35) el35.textContent = `${normal} m`;
+      if (el70) el70.textContent = `${cadangan} m`;
+
+      const elJM = document.getElementById("gps-info-jam-masuk");
+      const elJP = document.getElementById("gps-info-jam-pulang");
+      if (elJM) elJM.textContent = `Absen Masuk: ${jam_masuk_mulai}–${jam_masuk_selesai} WITA`;
+      if (elJP) elJP.textContent = `Absen Pulang: ${jam_pulang_mulai}–${jam_pulang_selesai} WITA`;
+    }
+
+    function normalisasiDaftarHari(daftarHari) {
+      const setHari = new Set(
+        (Array.isArray(daftarHari) ? daftarHari : [])
+          .map(h => String(h || "").trim())
+          .filter(h => URUTAN_HARI_PIKET.includes(h))
+      );
+      return URUTAN_HARI_PIKET.filter(h => setHari.has(h));
+    }
+
+    function getNamaHariKerjaWITA() {
+      const hariIndo = new Intl.DateTimeFormat("id-ID", {
+        timeZone: "Asia/Makassar",
+        weekday: "long"
+      }).format(new Date()).trim();
+      const kapital = hariIndo.charAt(0).toUpperCase() + hariIndo.slice(1).toLowerCase();
+      return URUTAN_HARI_PIKET.includes(kapital) ? kapital : null;
+    }
+
+    function getTanggalHariIniWITA() {
+      return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Makassar" }).format(new Date());
+    }
+
+    async function muatHariLiburTahun(tahun) {
+      const thn = tahun || getTanggalHariIniWITA().slice(0, 4);
+      try {
+        const res = await fetch(
+          `${baseUrl()}/hari_libur?tanggal=gte.${thn}-01-01&tanggal=lte.${thn}-12-31&order=tanggal.asc`,
+          { method: "GET", headers: headerDasar() }
+        );
+        if (!res.ok) return cacheHariLibur;
+        const rows = await res.json();
+        const peta = {};
+        if (Array.isArray(rows)) {
+          rows.forEach(r => {
+            peta[String(r.tanggal).slice(0, 10)] = {
+              id: r.id,
+              keterangan: r.keterangan,
+              jenis: r.jenis || "nasional"
+            };
+          });
+        }
+        cacheHariLibur = peta;
+        return peta;
+      } catch (_) {
+        return cacheHariLibur;
+      }
+    }
+
+    function cekStatusHariLibur(tanggalIso) {
+      const [thn, bln, hri] = String(tanggalIso || getTanggalHariIniWITA()).split("-").map(Number);
+      const dt = new Date(Date.UTC(thn, bln - 1, hri, 8, 0, 0));
+      const day = dt.getUTCDay();
+      if (day === 0 || day === 6) {
+        return {
+          isLibur: true,
+          label: day === 0 ? "Hari Libur (Minggu)" : "Hari Libur (Sabtu)"
+        };
+      }
+      const info = cacheHariLibur[tanggalIso];
+      if (info) {
+        return {
+          isLibur: true,
+          label: `Hari Libur: ${info.keterangan}`
+        };
+      }
+      return { isLibur: false, label: null };
+    }
+
+    async function muatJadwalPiketUser(userId) {
+      if (!userId) return [];
+      try {
+        const respon = await fetch(
+          `${baseUrl()}/jadwal_piket?user_id=eq.${encodeURIComponent(userId)}&aktif=eq.true&order=id.asc`,
+          { method: "GET", headers: headerDasar() }
+        );
+        if (!respon.ok) return petaJadwalPiketCache[userId] || [];
+        const rows = await respon.json();
+        const hariTerurut = normalisasiDaftarHari(Array.isArray(rows) ? rows.map(r => r.hari) : []);
+        petaJadwalPiketCache[userId] = hariTerurut;
+        return hariTerurut;
+      } catch (_) {
+        return petaJadwalPiketCache[userId] || [];
+      }
+    }
+
+    async function muatSemuaJadwalPiket() {
+      try {
+        const respon = await fetch(
+          `${baseUrl()}/jadwal_piket?aktif=eq.true&order=id.asc`,
+          { method: "GET", headers: headerDasar() }
+        );
+        if (!respon.ok) return petaJadwalPiketCache;
+        const rows = await respon.json();
+        const petaBaru = {};
+        if (Array.isArray(rows)) {
+          rows.forEach(r => {
+            if (!r.user_id || !URUTAN_HARI_PIKET.includes(r.hari)) return;
+            if (!petaBaru[r.user_id]) petaBaru[r.user_id] = [];
+            if (!petaBaru[r.user_id].includes(r.hari)) petaBaru[r.user_id].push(r.hari);
+          });
+        }
+        Object.keys(petaBaru).forEach(uid => {
+          petaBaru[uid] = normalisasiDaftarHari(petaBaru[uid]);
+        });
+        petaJadwalPiketCache = petaBaru;
+        return petaBaru;
+      } catch (_) {
+        return petaJadwalPiketCache;
+      }
+    }
+
+    function renderKartuJadwalPiketPemdes(daftarHari) {
+      const elHari = document.getElementById("pemdes-jadwal-hari");
+      const elBadge = document.getElementById("pemdes-badge-piket-hari-ini");
+      const elInfo = document.getElementById("pemdes-jadwal-info");
+      if (!elHari || !elBadge || !elInfo) return;
+
+      const hariAktif = normalisasiDaftarHari(daftarHari);
+      const tglHariIniIso = getTanggalHariIniWITA();
+      const statusLibur = cekStatusHariLibur(tglHariIniIso);
+
+      elHari.textContent = hariAktif.length > 0 ? hariAktif.join(", ") : "Belum diatur oleh Admin";
+      elBadge.classList.remove("hari-ini", "libur");
+
+      if (statusLibur.isLibur) {
+        elBadge.textContent = "Hari Libur";
+        elBadge.classList.add("libur");
+        elInfo.textContent = statusLibur.label;
+        return;
+      }
+
+      if (hariAktif.length === 0) {
+        elBadge.textContent = "Jadwal Kosong";
+        elInfo.textContent = "Hubungi Admin bila jadwal piket Anda belum diinput.";
+        return;
+      }
+
+      const hariIniWITA = getNamaHariKerjaWITA();
+      if (hariIniWITA && hariAktif.includes(hariIniWITA)) {
+        elBadge.textContent = `Piket Hari Ini (${hariIniWITA})`;
+        elBadge.classList.add("hari-ini");
+        elInfo.textContent = `Hari ini (${hariIniWITA}) termasuk jadwal piket Anda.`;
+        return;
+      }
+
+      elBadge.textContent = hariIniWITA ? `Bukan Piket (${hariIniWITA})` : "Akhir Pekan";
+      const idxSekarang = hariIniWITA ? URUTAN_HARI_PIKET.indexOf(hariIniWITA) : 4;
+      let hariBerikutnya = null;
+      for (let langkah = 1; langkah <= URUTAN_HARI_PIKET.length; langkah++) {
+        const kandidat = URUTAN_HARI_PIKET[(idxSekarang + langkah) % URUTAN_HARI_PIKET.length];
+        if (hariAktif.includes(kandidat)) {
+          hariBerikutnya = kandidat;
+          break;
+        }
+      }
+      elInfo.textContent = hariBerikutnya
+        ? `Jadwal piket berikutnya: ${hariBerikutnya}. (Tetap bisa absen & ditandai di luar jadwal piket)`
+        : "Jadwal piket aktif telah terdaftar.";
+    }
+
+    function setCentangHariPiket(daftarHari) {
+      const terpilih = new Set(normalisasiDaftarHari(daftarHari));
+      document.querySelectorAll("#pemdes-grup-hari-piket .chk-hari-piket").forEach(chk => {
+        chk.checked = terpilih.has(chk.value);
+      });
+    }
+
+    function ambilCentangHariPiket() {
+      const terpilih = [];
+      document.querySelectorAll("#pemdes-grup-hari-piket .chk-hari-piket:checked").forEach(chk => {
+        terpilih.push(chk.value);
+      });
+      return normalisasiDaftarHari(terpilih);
+    }
+
+    async function simpanJadwalPiketUser(userId, daftarHari) {
+      if (!userId) return;
+      const hariTerpilih = normalisasiDaftarHari(daftarHari);
+      const resHapus = await fetch(
+        `${baseUrl()}/jadwal_piket?user_id=eq.${encodeURIComponent(userId)}`,
+        { method: "DELETE", headers: headerDasar({ "Prefer": "return=minimal" }) }
+      );
+      if (!resHapus.ok) {
+        throw new Error(`Gagal memperbarui jadwal piket (${resHapus.status}): ${await resHapus.text()}`);
+      }
+      if (hariTerpilih.length > 0) {
+        const rowsPayload = hariTerpilih.map(hari => ({
+          user_id: Number(userId),
+          hari,
+          keterangan: "Piket Pelayanan",
+          aktif: true
+        }));
+        const resInsert = await fetch(`${baseUrl()}/jadwal_piket`, {
+          method: "POST",
+          headers: headerDasar({ "Content-Type": "application/json", "Prefer": "return=minimal" }),
+          body: JSON.stringify(rowsPayload)
+        });
+        if (!resInsert.ok) {
+          throw new Error(`Gagal menyimpan hari piket (${resInsert.status}): ${await resInsert.text()}`);
+        }
+      }
+      petaJadwalPiketCache[userId] = hariTerpilih;
     }
 
     function ambilPetaFotoLokal() {
@@ -1793,7 +2274,7 @@
     }
 
     function getBulanAktifWITA() {
-      return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Makassar" }).format(new Date()).slice(0, 7);
+      return getTanggalHariIniWITA().slice(0, 7);
     }
 
     function getRentangBulanISO(ym) {
@@ -1813,35 +2294,24 @@
       const bulanNow = getBulanAktifWITA();
       const [thnNow, blnNow] = bulanNow.split("-").map(Number);
       const daftarOpsi = [];
-
       for (let i = 0; i < 6; i++) {
         const dt = new Date(Date.UTC(thnNow, blnNow - 1 - i, 1));
         const ym = `${dt.getUTCFullYear()}-${String(dt.getUTCMonth() + 1).padStart(2, "0")}`;
         daftarOpsi.push({ value: ym, label: formatLabelPeriode(ym) });
       }
       daftarOpsi.push({ value: "ALL", label: "Semua Periode" });
-
       const nilaiSebelumnya = sel.value;
-      sel.innerHTML = daftarOpsi
-        .map(o => `<option value="${o.value}">${o.label}</option>`)
-        .join("");
-
-      if (nilaiSebelumnya && daftarOpsi.some(o => o.value === nilaiSebelumnya)) {
-        sel.value = nilaiSebelumnya;
-      } else {
-        sel.value = bulanNow;
-      }
+      sel.innerHTML = daftarOpsi.map(o => `<option value="${o.value}">${o.label}</option>`).join("");
+      sel.value = (nilaiSebelumnya && daftarOpsi.some(o => o.value === nilaiSebelumnya)) ? nilaiSebelumnya : bulanNow;
     }
 
     function renderBiodataDanFotoPemdes(userRow) {
       const nama = userRow.nama_lengkap || userRow.username_login || "-";
       const jabatan = userRow.jabatan || "Perangkat Desa";
       const uname = userRow.username_login || "-";
-      const targetBulanan = userRow.is_operator ? 8 : 12;
+      const targetBulanan = getTargetUser(userRow);
       const kategori = userRow.is_operator ? `Operator (Target ${targetBulanan}x)` : `Perangkat Desa (Target ${targetBulanan}x)`;
-      const perangkat = userRow.device_id
-        ? (userRow.device_info || "Terdaftar 1 HP")
-        : "Belum terkunci";
+      const perangkat = userRow.device_id ? (userRow.device_info || "Terdaftar 1 HP") : "Belum terkunci";
 
       document.getElementById("pemdes-nama").textContent = nama;
       document.getElementById("pemdes-jabatan").textContent = `${jabatan} · Target ${targetBulanan} Kali`;
@@ -1852,13 +2322,7 @@
       document.getElementById("biodata-perangkat").textContent = perangkat;
 
       const bingkai = document.getElementById("pemdes-foto-profil");
-      const inisial = nama
-        .split(/\s+/)
-        .filter(Boolean)
-        .slice(0, 2)
-        .map(bag => bag[0].toUpperCase())
-        .join("") || "PD";
-
+      const inisial = nama.split(/\s+/).filter(Boolean).slice(0, 2).map(bag => bag[0].toUpperCase()).join("") || "PD";
       const fotoEfektif = getFotoEfektifUser(userRow);
       if (fotoEfektif) {
         bingkai.innerHTML = `<img src="${fotoEfektif.replace(/"/g, "&quot;")}" alt="Foto ${nama.replace(/"/g, "&quot;")}" onerror="this.parentElement.textContent='${inisial}'" />`;
@@ -1882,11 +2346,9 @@
 
     function mintaKonfirmasiKeluar(sumber = "tombol") {
       const teksEl = document.getElementById("teks-peringatan-keluar");
-      if (sumber === "back") {
-        teksEl.textContent = "Anda sudah berada pada batas akhir riwayat. Apakah Anda ingin keluar / logout dari aplikasi?";
-      } else {
-        teksEl.textContent = "Peringatan! Apakah Anda yakin ingin keluar / logout dari aplikasi?";
-      }
+      teksEl.textContent = sumber === "back"
+        ? "Anda sudah berada pada batas akhir riwayat. Apakah Anda ingin keluar / logout dari aplikasi?"
+        : "Peringatan! Apakah Anda yakin ingin keluar / logout dari aplikasi?";
       bukaModal("modal-peringatan-keluar");
     }
 
@@ -1903,23 +2365,18 @@
       if (!pengamanBackTerpasang) {
         window.addEventListener("popstate", () => {
           if (!akunAktif) return;
-
           if (riwayatNavigasi.length > 1) {
             riwayatNavigasi.pop();
             const tujuan = riwayatNavigasi[riwayatNavigasi.length - 1];
             sedangMundurHistory = true;
             bukaPanel(tujuan.id, false);
-            if (typeof tujuan.aksiMuat === "function") {
-              tujuan.aksiMuat();
-            }
+            if (typeof tujuan.aksiMuat === "function") tujuan.aksiMuat();
             sedangMundurHistory = false;
             return;
           }
-
           history.pushState({ idx: 0, panel: riwayatNavigasi[0]?.id || "halaman-pemdes" }, "", window.location.href);
           mintaKonfirmasiKeluar("back");
         });
-
         window.addEventListener("beforeunload", event => {
           if (akunAktif) {
             event.preventDefault();
@@ -1927,7 +2384,6 @@
             return event.returnValue;
           }
         });
-
         pengamanBackTerpasang = true;
       }
     }
@@ -1935,10 +2391,9 @@
     function getDeviceIdLokal() {
       let devId = localStorage.getItem(STORAGE_DEVICE_KEY);
       if (!devId) {
-        const acak = (crypto && crypto.randomUUID)
+        devId = (crypto && crypto.randomUUID)
           ? crypto.randomUUID()
           : `hp-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
-        devId = acak;
         localStorage.setItem(STORAGE_DEVICE_KEY, devId);
       }
       return devId;
@@ -1947,8 +2402,7 @@
     function getInfoPerangkatLokal() {
       const plat = navigator.platform || "Perangkat";
       const ua = navigator.userAgent || "";
-      const ringkas = ua.includes("Android") ? "Android"
-        : (ua.includes("iPhone") || ua.includes("iPad") ? "iOS" : "Browser");
+      const ringkas = ua.includes("Android") ? "Android" : (ua.includes("iPhone") || ua.includes("iPad") ? "iOS" : "Browser");
       return `${ringkas} · ${plat}`;
     }
 
@@ -1956,27 +2410,18 @@
       const deviceIdLokal = getDeviceIdLokal();
       if (userRow.role !== "admin") {
         if (userRow.device_id && userRow.device_id !== deviceIdLokal) {
-          kotakHasil.textContent =
-            `Login ditolak: Akun "${userRow.nama_lengkap || uname}" sudah dikunci pada HP lain (${userRow.device_info || "perangkat terdaftar"}). Hanya HP tersebut yang dapat login.`;
+          kotakHasil.textContent = `Login ditolak: Akun "${userRow.nama_lengkap || uname}" sudah dikunci pada HP lain (${userRow.device_info || "perangkat terdaftar"}).`;
           return;
         }
         if (!userRow.device_id) {
           const infoHp = getInfoPerangkatLokal();
           const patchDev = await fetch(`${baseUrl()}/users?id=eq.${encodeURIComponent(userRow.id)}`, {
             method: "PATCH",
-            headers: headerDasar({
-              "Content-Type": "application/json",
-              "Prefer": "return=minimal"
-            }),
-            body: JSON.stringify({
-              device_id: deviceIdLokal,
-              device_info: infoHp,
-              device_terdaftar_at: new Date().toISOString()
-            })
+            headers: headerDasar({ "Content-Type": "application/json", "Prefer": "return=minimal" }),
+            body: JSON.stringify({ device_id: deviceIdLokal, device_info: infoHp, device_terdaftar_at: new Date().toISOString() })
           });
           if (!patchDev.ok) {
-            kotakHasil.textContent =
-              `Gagal mengunci perangkat HP (${patchDev.status}): ${await patchDev.text()}`;
+            kotakHasil.textContent = `Gagal mengunci perangkat HP (${patchDev.status}): ${await patchDev.text()}`;
             return;
           }
           userRow.device_id = deviceIdLokal;
@@ -1988,13 +2433,15 @@
       riwayatNavigasi = [];
       aktifkanPengamanKeluarBackRefresh();
 
+      await Promise.all([muatPengaturanSistem(), muatHariLiburTahun()]);
+
       if (akunAktif.role === "admin") {
         const namaAdmin = akunAktif.nama_lengkap || akunAktif.username_login || "Admin";
         document.getElementById("admin-nama").textContent = namaAdmin;
         document.getElementById("admin-rekap-badge").textContent = namaAdmin;
         document.getElementById("admin-pemdes-badge").textContent = namaAdmin;
-        document.getElementById("admin-jabatan").textContent =
-          `Khusus Admin · ${akunAktif.jabatan || "Kades & Sekdes"}`;
+        document.getElementById("admin-pengaturan-badge").textContent = namaAdmin;
+        document.getElementById("admin-jabatan").textContent = `Khusus Admin · ${akunAktif.jabatan || "Kades & Sekdes"}`;
         document.getElementById("admin-detail").classList.add("tersembunyi");
         document.getElementById("verifikator-role").value =
           (akunAktif.jabatan && akunAktif.jabatan.toUpperCase().includes("SEKDES")) ? "sekdes" : "kades";
@@ -2021,7 +2468,7 @@
     }
 
     function formatTanggalWITA(tglIso) {
-      const targetIso = tglIso || new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Makassar" }).format(new Date());
+      const targetIso = tglIso || getTanggalHariIniWITA();
       const [thn, bln, hri] = targetIso.split("-").map(Number);
       const dt = new Date(Date.UTC(thn, bln - 1, hri, 8, 0, 0));
       return new Intl.DateTimeFormat("id-ID", {
@@ -2034,29 +2481,19 @@
     }
 
     function formatRentangTanggalPendek(mulaiStr, selesaiStr) {
-      const bulanPendek = [
-        "Jan", "Feb", "Mar", "Apr", "Mei", "Jun",
-        "Jul", "Agt", "Sep", "Okt", "Nov", "Des"
-      ];
+      const bulanPendek = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agt", "Sep", "Okt", "Nov", "Des"];
       if (!mulaiStr) return "-";
       const [thn1, bln1, hri1] = String(mulaiStr).slice(0, 10).split("-").map(Number);
       const label1 = `${hri1} ${bulanPendek[(bln1 || 1) - 1]} ${thn1}`;
       if (!selesaiStr || selesaiStr === mulaiStr) return label1;
       const [thn2, bln2, hri2] = String(selesaiStr).slice(0, 10).split("-").map(Number);
-      if (thn1 === thn2 && bln1 === bln2) {
-        return `${hri1}–${hri2} ${bulanPendek[(bln1 || 1) - 1]} ${thn1}`;
-      }
+      if (thn1 === thn2 && bln1 === bln2) return `${hri1}–${hri2} ${bulanPendek[(bln1 || 1) - 1]} ${thn1}`;
       return `${label1} – ${hri2} ${bulanPendek[(bln2 || 1) - 1]} ${thn2}`;
     }
 
     function formatTanggalTutupIndo(periodeYm) {
-      const namaBulan = [
-        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
-        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
-      ];
-      const ym = (periodeYm && /^\d{4}-\d{2}/.test(periodeYm))
-        ? periodeYm.slice(0, 7)
-        : getBulanAktifWITA();
+      const namaBulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+      const ym = (periodeYm && /^\d{4}-\d{2}/.test(periodeYm)) ? periodeYm.slice(0, 7) : getBulanAktifWITA();
       const [thn, bln] = ym.split("-").map(Number);
       const akhirHari = new Date(Date.UTC(thn, bln, 0)).getUTCDate();
       return `${akhirHari} ${namaBulan[bln - 1]} ${thn}`;
@@ -2064,22 +2501,17 @@
 
     function formatJamSingkat(jamStr) {
       if (!jamStr) return "Belum absen";
-      const bersih = String(jamStr).trim().slice(0, 5);
-      return `${bersih} WITA`;
+      return `${String(jamStr).trim().slice(0, 5)} WITA`;
     }
 
     function formatLabelPeriode(periodeStr) {
-      const namaBulan = [
-        "Januari", "Februari", "Maret", "April", "Mei", "Juni",
-        "Juli", "Agustus", "September", "Oktober", "November", "Desember"
-      ];
+      const namaBulan = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
       if (periodeStr && /^\d{4}-\d{2}/.test(periodeStr)) {
         const [thn, bln] = periodeStr.split("-");
         const idx = Number(bln) - 1;
         if (idx >= 0 && idx < 12) return `${namaBulan[idx]} ${thn}`;
       }
-      const skrg = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Makassar" }).format(new Date());
-      const [thnNow, blnNow] = skrg.split("-");
+      const [thnNow, blnNow] = getTanggalHariIniWITA().split("-");
       return `${namaBulan[Number(blnNow) - 1]} ${thnNow}`;
     }
 
@@ -2102,23 +2534,20 @@
     }
 
     function bukaPanel(idAktif, tambahRiwayat = true, aksiMuat = null) {
-      if (idAktif !== "halaman-gps") {
-        hentikanPantauGPS();
-      }
+      if (idAktif !== "halaman-gps") hentikanPantauGPS();
       [
         "halaman-login",
         "halaman-pemdes",
         "halaman-admin",
         "halaman-admin-rekap",
         "halaman-admin-pemdes",
+        "halaman-admin-pengaturan",
         "halaman-gps",
         "halaman-izin"
       ].forEach(id => {
         document.getElementById(id).classList.toggle("tersembunyi", id !== idAktif);
       });
-      if (tambahRiwayat && idAktif !== "halaman-login" && akunAktif) {
-        catatRiwayatHalaman(idAktif, aksiMuat);
-      }
+      if (tambahRiwayat && idAktif !== "halaman-login" && akunAktif) catatRiwayatHalaman(idAktif, aksiMuat);
     }
 
     async function bukaHalamanAdminPersetujuan() {
@@ -2136,6 +2565,15 @@
       bukaPanel("halaman-admin-pemdes", true, muatDatabasePemdes);
       document.getElementById("admin-pemdes-pesan").classList.add("tersembunyi");
       await muatDatabasePemdes();
+    }
+
+    async function bukaHalamanAdminPengaturan() {
+      bukaPanel("halaman-admin-pengaturan", true, bukaHalamanAdminPengaturan);
+      document.getElementById("pengaturan-pesan").classList.add("tersembunyi");
+      document.getElementById("libur-pesan").classList.add("tersembunyi");
+      await muatPengaturanSistem();
+      isiFormPengaturanSistem();
+      await muatTabelHariLiburAdmin();
     }
 
     function kembaliDariGPS() {
@@ -2172,9 +2610,13 @@
       document.getElementById("gps-status").classList.remove("sukses");
       document.getElementById("gps-status").textContent = "Membaca koordinat dan jarak ke kantor desa secara otomatis...";
       bukaPanel("halaman-gps", true, () => bukaHalamanGPS(asal));
+      await Promise.all([muatPengaturanSistem(), muatHariLiburTahun()]);
+      const stLibur = cekStatusHariLibur(getTanggalHariIniWITA());
+      document.getElementById("gps-info-status-libur").textContent = stLibur.isLibur
+        ? `${stLibur.label}. Absensi tetap dapat dilakukan jika ada tugas khusus.`
+        : "Wajib berada di radius kantor desa.";
       perbaruiStatusTombolAbsen();
       gpsTimerTombolId = setInterval(perbaruiStatusTombolAbsen, 15000);
-      await muatPengaturanKantor();
       await muatCatatanHariIni();
       mulaiBacaGPSOtomatis();
     }
@@ -2201,9 +2643,9 @@
       bukaPanel("halaman-login", false);
     }
 
-    async function muatPengaturanKantor() {
+    async function muatPengaturanSistem() {
       try {
-        const respon = await fetch(`${baseUrl()}/pengaturan_sistem?limit=1`, {
+        const respon = await fetch(`${baseUrl()}/pengaturan_sistem?order=id.asc&limit=1`, {
           method: "GET",
           headers: headerDasar()
         });
@@ -2211,28 +2653,166 @@
         const rows = await respon.json();
         if (Array.isArray(rows) && rows.length > 0) {
           const r = rows[0];
-          pengaturanKantor = {
-            lat: Number(r.latitude_kantor ?? KANTOR_DEFAULT.lat),
-            lng: Number(r.longitude_kantor ?? KANTOR_DEFAULT.lng),
-            normal: Number(r.radius_normal_meter ?? KANTOR_DEFAULT.normal),
-            cadangan: Number(r.radius_meleset_meter ?? KANTOR_DEFAULT.cadangan)
+          pengaturanSistem = {
+            id: r.id,
+            lat: Number(r.latitude_kantor ?? pengaturanSistem.lat),
+            lng: Number(r.longitude_kantor ?? pengaturanSistem.lng),
+            normal: Number(r.radius_normal_meter ?? pengaturanSistem.normal),
+            cadangan: Number(r.radius_meleset_meter ?? pengaturanSistem.cadangan),
+            jam_masuk_mulai: String(r.jam_masuk_mulai || "08:00").slice(0, 5),
+            jam_masuk_selesai: String(r.jam_masuk_selesai || "08:30").slice(0, 5),
+            jam_pulang_mulai: String(r.jam_pulang_mulai || "14:45").slice(0, 5),
+            jam_pulang_selesai: String(r.jam_pulang_selesai || "15:15").slice(0, 5),
+            target_pemdes: Number(r.target_bulanan_pemdes ?? 12),
+            target_operator: Number(r.target_bulanan_operator ?? 8),
+            denda_pemdes: Number(r.tarif_denda_pemdes ?? 80000),
+            denda_operator: Number(r.tarif_denda_operator ?? 30000)
           };
-          document.getElementById("gps-label-35").textContent = `${pengaturanKantor.normal} m`;
-          document.getElementById("gps-label-70").textContent = `${pengaturanKantor.cadangan} m`;
+          terapkanLabelPengaturanKeUI();
         }
       } catch (_) {}
     }
 
-    async function muatCatatanHariIni() {
-      const tanggalHariIni = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Makassar" }).format(new Date());
-      document.getElementById("catatan-tanggal").textContent = formatTanggalWITA(tanggalHariIni);
+    function isiFormPengaturanSistem() {
+      document.getElementById("set-lat").value = pengaturanSistem.lat;
+      document.getElementById("set-lng").value = pengaturanSistem.lng;
+      document.getElementById("set-radius-normal").value = pengaturanSistem.normal;
+      document.getElementById("set-radius-cadangan").value = pengaturanSistem.cadangan;
+      document.getElementById("set-masuk-mulai").value = pengaturanSistem.jam_masuk_mulai;
+      document.getElementById("set-masuk-selesai").value = pengaturanSistem.jam_masuk_selesai;
+      document.getElementById("set-pulang-mulai").value = pengaturanSistem.jam_pulang_mulai;
+      document.getElementById("set-pulang-selesai").value = pengaturanSistem.jam_pulang_selesai;
+      document.getElementById("set-target-pemdes").value = pengaturanSistem.target_pemdes;
+      document.getElementById("set-target-operator").value = pengaturanSistem.target_operator;
+      document.getElementById("set-denda-pemdes").value = pengaturanSistem.denda_pemdes;
+      document.getElementById("set-denda-operator").value = pengaturanSistem.denda_operator;
+    }
 
+    async function simpanPengaturanSistem() {
+      const box = document.getElementById("pengaturan-pesan");
+      box.classList.remove("tersembunyi", "sukses");
+      const payload = {
+        latitude_kantor: Number(document.getElementById("set-lat").value),
+        longitude_kantor: Number(document.getElementById("set-lng").value),
+        radius_normal_meter: Number(document.getElementById("set-radius-normal").value),
+        radius_meleset_meter: Number(document.getElementById("set-radius-cadangan").value),
+        jam_masuk_mulai: document.getElementById("set-masuk-mulai").value + ":00",
+        jam_masuk_selesai: document.getElementById("set-masuk-selesai").value + ":00",
+        jam_pulang_mulai: document.getElementById("set-pulang-mulai").value + ":00",
+        jam_pulang_selesai: document.getElementById("set-pulang-selesai").value + ":00",
+        target_bulanan_pemdes: Number(document.getElementById("set-target-pemdes").value),
+        target_bulanan_operator: Number(document.getElementById("set-target-operator").value),
+        tarif_denda_pemdes: Number(document.getElementById("set-denda-pemdes").value),
+        tarif_denda_operator: Number(document.getElementById("set-denda-operator").value)
+      };
+
+      box.textContent = "Menyimpan pengaturan sistem...";
+      try {
+        const isUpdate = Boolean(pengaturanSistem.id);
+        const url = isUpdate
+          ? `${baseUrl()}/pengaturan_sistem?id=eq.${encodeURIComponent(pengaturanSistem.id)}`
+          : `${baseUrl()}/pengaturan_sistem`;
+        const res = await fetch(url, {
+          method: isUpdate ? "PATCH" : "POST",
+          headers: headerDasar({ "Content-Type": "application/json", "Prefer": "return=minimal" }),
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) {
+          box.textContent = `Gagal menyimpan (${res.status}): ${await res.text()}`;
+          return;
+        }
+        await muatPengaturanSistem();
+        box.classList.add("sukses");
+        box.textContent = "Pengaturan sistem berhasil disimpan dan langsung aktif!";
+      } catch (err) {
+        box.textContent = `Kesalahan menyimpan pengaturan: ${err.message}`;
+      }
+    }
+
+    async function muatTabelHariLiburAdmin() {
+      const el = document.getElementById("tabel-hari-libur");
+      const thn = getTanggalHariIniWITA().slice(0, 4);
+      await muatHariLiburTahun(thn);
+      const entries = Object.entries(cacheHariLibur).sort((a, b) => a[0].localeCompare(b[0]));
+      if (entries.length === 0) {
+        el.innerHTML = `<div class="hasil">Belum ada hari libur terdaftar untuk tahun ${thn}. (Sabtu & Minggu otomatis libur)</div>`;
+        return;
+      }
+      el.innerHTML = `
+        <div class="tabel-rekap-wrap" style="margin-top:0;">
+          <table class="tabel-rekap-canva">
+            <thead>
+              <tr>
+                <th>Tanggal</th>
+                <th>Keterangan</th>
+                <th>Jenis</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${entries.map(([tgl, info]) => `
+                <tr>
+                  <td style="white-space:nowrap;font-weight:bold;">${formatRentangTanggalPendek(tgl, tgl)}</td>
+                  <td>${info.keterangan}</td>
+                  <td>${info.jenis}</td>
+                  <td><button type="button" class="btn-aksi-mini hapus" onclick="hapusHariLiburAdmin(${info.id})">Hapus</button></td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    async function tambahHariLiburAdmin() {
+      const box = document.getElementById("libur-pesan");
+      box.classList.remove("tersembunyi", "sukses");
+      const tgl = document.getElementById("libur-tgl").value;
+      const jenis = document.getElementById("libur-jenis").value;
+      const ket = document.getElementById("libur-ket").value.trim();
+      if (!tgl || !ket) {
+        box.textContent = "Lengkapi tanggal dan keterangan hari libur.";
+        return;
+      }
+      try {
+        const res = await fetch(`${baseUrl()}/hari_libur`, {
+          method: "POST",
+          headers: headerDasar({ "Content-Type": "application/json", "Prefer": "return=minimal" }),
+          body: JSON.stringify({ tanggal: tgl, keterangan: ket, jenis })
+        });
+        if (!res.ok) {
+          box.textContent = `Gagal menambah hari libur (${res.status}): ${await res.text()}`;
+          return;
+        }
+        document.getElementById("libur-ket").value = "";
+        box.classList.add("sukses");
+        box.textContent = `Hari libur "${ket}" (${tgl}) berhasil ditambahkan.`;
+        await muatTabelHariLiburAdmin();
+      } catch (err) {
+        box.textContent = `Kesalahan: ${err.message}`;
+      }
+    }
+
+    async function hapusHariLiburAdmin(id) {
+      if (!confirm("Hapus hari libur ini dari kalender?")) return;
+      try {
+        const res = await fetch(`${baseUrl()}/hari_libur?id=eq.${encodeURIComponent(id)}`, {
+          method: "DELETE",
+          headers: headerDasar({ "Prefer": "return=minimal" })
+        });
+        if (res.ok) await muatTabelHariLiburAdmin();
+      } catch (_) {}
+    }
+
+    async function muatCatatanHariIni() {
+      const tanggalHariIni = getTanggalHariIniWITA();
+      document.getElementById("catatan-tanggal").textContent = formatTanggalWITA(tanggalHariIni);
       if (!akunAktif) {
         document.getElementById("catatan-jam-masuk").textContent = "Belum absen";
         document.getElementById("catatan-jam-pulang").textContent = "Belum absen";
+        document.getElementById("catatan-status-piket").textContent = "-";
         return;
       }
-
       try {
         const respon = await fetch(
           `${baseUrl()}/absensi_harian?user_id=eq.${akunAktif.id}&tanggal=eq.${tanggalHariIni}&limit=1`,
@@ -2243,11 +2823,15 @@
         if (!Array.isArray(rows) || rows.length === 0) {
           document.getElementById("catatan-jam-masuk").textContent = "Belum absen";
           document.getElementById("catatan-jam-pulang").textContent = "Belum absen";
+          document.getElementById("catatan-status-piket").textContent = "Belum ada absen";
           return;
         }
         const cat = rows[0];
         document.getElementById("catatan-jam-masuk").textContent = formatJamSingkat(cat.jam_masuk);
         document.getElementById("catatan-jam-pulang").textContent = formatJamSingkat(cat.jam_pulang);
+        document.getElementById("catatan-status-piket").textContent = cat.di_luar_jadwal_piket
+          ? "Hadir di Luar Jadwal Piket"
+          : (cat.keterangan_piket || "Sesuai Jadwal Piket");
       } catch (_) {}
     }
 
@@ -2256,31 +2840,31 @@
       const toRad = d => d * Math.PI / 180;
       const dLat = toRad(lat2 - lat1);
       const dLon = toRad(lon2 - lon1);
-      const a = Math.sin(dLat / 2) ** 2 +
-                Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
       return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
     }
 
     function getMenitWITA() {
-      const now = new Date();
       const parts = new Intl.DateTimeFormat("en-GB", {
         timeZone: "Asia/Makassar",
         hour: "2-digit",
         minute: "2-digit",
         hour12: false
-      }).format(now).split(":");
+      }).format(new Date()).split(":");
       return Number(parts[0]) * 60 + Number(parts[1]);
     }
 
     function evaluasiWaktuAbsen(jenis) {
       const menit = getMenitWITA();
+      const mMulai = jamToMenit(pengaturanSistem.jam_masuk_mulai);
+      const mSelesai = jamToMenit(pengaturanSistem.jam_masuk_selesai);
+      const pMulai = jamToMenit(pengaturanSistem.jam_pulang_mulai);
+      const pSelesai = jamToMenit(pengaturanSistem.jam_pulang_selesai);
       if (jenis === "masuk") {
-        return { diizinkan: menit >= 480 && menit <= 510, otomatisSetelahBatas: false };
+        return { diizinkan: menit >= mMulai && menit <= mSelesai, otomatisSetelahBatas: false };
       }
       if (jenis === "pulang") {
-        if (menit >= 885) {
-          return { diizinkan: true, otomatisSetelahBatas: menit > 915 };
-        }
+        if (menit >= pMulai) return { diizinkan: true, otomatisSetelahBatas: menit > pSelesai };
         return { diizinkan: false, otomatisSetelahBatas: false };
       }
       return { diizinkan: false, otomatisSetelahBatas: false };
@@ -2290,27 +2874,20 @@
       const btnMasuk = document.querySelector(".btn-absen-masuk");
       const btnPulang = document.querySelector(".btn-absen-pulang");
       if (!btnMasuk || !btnPulang) return;
-      const cekMasuk = evaluasiWaktuAbsen("masuk");
-      const cekPulang = evaluasiWaktuAbsen("pulang");
-      btnMasuk.style.opacity = cekMasuk.diizinkan ? "1" : "0.55";
-      btnPulang.style.opacity = cekPulang.diizinkan ? "1" : "0.55";
+      btnMasuk.style.opacity = evaluasiWaktuAbsen("masuk").diizinkan ? "1" : "0.55";
+      btnPulang.style.opacity = evaluasiWaktuAbsen("pulang").diizinkan ? "1" : "0.55";
     }
 
     function perbaruiVisualGPS(jarak, dalamRadius) {
       const elJarak = document.getElementById("gps-jarak-angka");
       const badge = document.getElementById("gps-badge-radius");
       const titikUser = document.getElementById("gps-titik-user");
-
       elJarak.textContent = `${jarak} meter`;
       if (dalamRadius) {
         badge.textContent = "Dalam radius";
         badge.classList.remove("luar");
         titikUser.classList.remove("luar");
-        if (jarak <= pengaturanKantor.normal) {
-          titikUser.style.transform = "translate(-28px, -24px)";
-        } else {
-          titikUser.style.transform = "translate(0px, 0px)";
-        }
+        titikUser.style.transform = jarak <= pengaturanSistem.normal ? "translate(-28px, -24px)" : "translate(0px, 0px)";
       } else {
         badge.textContent = "Di luar radius";
         badge.classList.add("luar");
@@ -2324,19 +2901,15 @@
       const badge = document.getElementById("gps-badge-radius");
       const lat = pos.coords.latitude;
       const lng = pos.coords.longitude;
-      const jarak = hitungJarakMeter(lat, lng, pengaturanKantor.lat, pengaturanKantor.lng);
-      const dalamRadius = jarak <= pengaturanKantor.cadangan;
-      const ketRadius = jarak <= pengaturanKantor.normal
-        ? `Dalam radius normal (${pengaturanKantor.normal} m)`
-        : (dalamRadius ? `Dalam radius cadangan (${pengaturanKantor.cadangan} m)` : "Di luar radius kantor");
-
+      const jarak = hitungJarakMeter(lat, lng, pengaturanSistem.lat, pengaturanSistem.lng);
+      const dalamRadius = jarak <= pengaturanSistem.cadangan;
+      const ketRadius = jarak <= pengaturanSistem.normal
+        ? `Dalam radius normal (${pengaturanSistem.normal} m)`
+        : (dalamRadius ? `Dalam radius cadangan (${pengaturanSistem.cadangan} m)` : "Di luar radius kantor");
       gpsTerakhir = { lat, lng, jarak, dalamRadius };
       perbaruiVisualGPS(jarak, dalamRadius);
       if (!el.classList.contains("sukses")) {
-        el.textContent =
-          `Jarak ke Kantor Desa: ${jarak} meter\n` +
-          `Status: ${ketRadius}\n` +
-          `Koordinat Anda: ${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+        el.textContent = `Jarak ke Kantor Desa: ${jarak} meter\nStatus: ${ketRadius}\nKoordinat Anda: ${lat.toFixed(6)}, ${lng.toFixed(6)}`;
       }
       if (!dalamRadius) {
         badge.textContent = "Di luar radius";
@@ -2372,7 +2945,6 @@
       const el = document.getElementById("gps-status");
       el.classList.remove("sukses");
       perbaruiStatusTombolAbsen();
-
       if (!akunAktif) {
         el.textContent = "Silakan login terlebih dahulu.";
         return;
@@ -2381,19 +2953,19 @@
       const cekWaktu = evaluasiWaktuAbsen(tipe);
       if (!cekWaktu.diizinkan) {
         if (tipe === "masuk") {
-          tampilkanPeringatanWaktu('Absen Masuk hanya dapat dilakukan pukul 08:00–08:30 WITA');
+          tampilkanPeringatanWaktu(`Absen Masuk hanya dapat dilakukan pukul ${pengaturanSistem.jam_masuk_mulai}–${pengaturanSistem.jam_masuk_selesai} WITA`);
         } else {
-          tampilkanPeringatanWaktu('Absen Pulang hanya dapat dilakukan mulai pukul 14:45 WITA');
+          tampilkanPeringatanWaktu(`Absen Pulang hanya dapat dilakukan mulai pukul ${pengaturanSistem.jam_pulang_mulai} WITA`);
         }
         return;
       }
 
       if (!gpsTerakhir || !gpsTerakhir.dalamRadius) {
-        el.textContent = `Pastikan GPS aktif dan posisi Anda berada dalam radius kantor desa (maksimal ${pengaturanKantor.cadangan} m).`;
+        el.textContent = `Pastikan GPS aktif dan posisi Anda berada dalam radius kantor desa (maksimal ${pengaturanSistem.cadangan} m).`;
         return;
       }
 
-      const tanggalHariIni = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Makassar" }).format(new Date());
+      const tanggalHariIni = getTanggalHariIniWITA();
       const jamSekarang = new Intl.DateTimeFormat("en-GB", {
         timeZone: "Asia/Makassar",
         hour: "2-digit",
@@ -2402,28 +2974,24 @@
         hour12: false
       }).format(new Date());
 
-      const payload = tipe === "masuk"
-        ? {
-            user_id: akunAktif.id,
-            tanggal: tanggalHariIni,
-            jam_masuk: jamSekarang,
-            lat_user: gpsTerakhir.lat,
-            lng_user: gpsTerakhir.lng,
-            jarak_meter: gpsTerakhir.jarak,
-            status_hadir: true
-          }
-        : {
-            user_id: akunAktif.id,
-            tanggal: tanggalHariIni,
-            jam_pulang: jamSekarang,
-            lat_user: gpsTerakhir.lat,
-            lng_user: gpsTerakhir.lng,
-            jarak_meter: gpsTerakhir.jarak,
-            status_hadir: true
-          };
+      const hariIniWITA = getNamaHariKerjaWITA();
+      const jadwalUser = await muatJadwalPiketUser(akunAktif.id);
+      const sesuaiJadwal = Boolean(hariIniWITA && jadwalUser.includes(hariIniWITA));
+      const keteranganPiket = sesuaiJadwal ? "Sesuai Jadwal Piket" : "Hadir di Luar Jadwal Piket";
+
+      const payload = {
+        user_id: akunAktif.id,
+        tanggal: tanggalHariIni,
+        ...(tipe === "masuk" ? { jam_masuk: jamSekarang } : { jam_pulang: jamSekarang }),
+        lat_user: gpsTerakhir.lat,
+        lng_user: gpsTerakhir.lng,
+        jarak_meter: gpsTerakhir.jarak,
+        status_hadir: true,
+        di_luar_jadwal_piket: !sesuaiJadwal,
+        keterangan_piket: keteranganPiket
+      };
 
       el.textContent = `Menyimpan Absen ${tipe}...`;
-
       try {
         const respon = await fetch(`${baseUrl()}/absensi_harian?on_conflict=user_id,tanggal`, {
           method: "POST",
@@ -2433,22 +3001,21 @@
           }),
           body: JSON.stringify(payload)
         });
-
         if (!respon.ok) {
-          const teksRespon = await respon.text();
-          el.textContent = `Gagal menyimpan absensi (${respon.status}):\n${teksRespon}`;
+          el.textContent = `Gagal menyimpan absensi (${respon.status}):\n${await respon.text()}`;
           return;
         }
-
         el.classList.add("sukses");
         const ketOtomatis = (tipe === "pulang" && cekWaktu.otomatisSetelahBatas)
-          ? "\nStatus: Otomatis terverifikasi setelah pukul 15:15 WITA."
+          ? `\nStatus: Otomatis terverifikasi setelah pukul ${pengaturanSistem.jam_pulang_selesai} WITA.`
+          : "";
+        const ketLuar = !sesuaiJadwal
+          ? "\nCatatan: Hadir di Luar Jadwal Piket (tetap tercatat untuk evaluasi)."
           : "";
         el.textContent =
           `Absen ${tipe.toUpperCase()} berhasil disimpan!\n` +
           `Tanggal: ${tanggalHariIni} | Jam: ${jamSekarang} WITA | Jarak: ${gpsTerakhir.jarak} m` +
-          ketOtomatis;
-
+          ketOtomatis + ketLuar;
         await muatCatatanHariIni();
         await muatRekapPemdes();
       } catch (err) {
@@ -2463,37 +3030,21 @@
       const alasan = document.getElementById("izin-alasan").value.trim();
       const kotakPesan = document.getElementById("izin-pesan");
       kotakPesan.classList.remove("tersembunyi", "sukses");
-
       if (!mulai || !selesai || !alasan) {
         kotakPesan.textContent = "Lengkapi tanggal mulai, tanggal selesai, dan alasan pengajuan.";
         return;
       }
-
       kotakPesan.textContent = "Mengirim pengajuan...";
-
       try {
         const respon = await fetch(`${baseUrl()}/pengajuan_izin_cuti`, {
           method: "POST",
-          headers: headerDasar({
-            "Content-Type": "application/json",
-            "Prefer": "return=minimal"
-          }),
-          body: JSON.stringify({
-            user_id: akunAktif.id,
-            jenis,
-            tanggal_mulai: mulai,
-            tanggal_selesai: selesai,
-            alasan,
-            status_akhir: "menunggu"
-          })
+          headers: headerDasar({ "Content-Type": "application/json", "Prefer": "return=minimal" }),
+          body: JSON.stringify({ user_id: akunAktif.id, jenis, tanggal_mulai: mulai, tanggal_selesai: selesai, alasan, status_akhir: "menunggu" })
         });
-
         if (!respon.ok) {
-          const teksRespon = await respon.text();
-          kotakPesan.textContent = `Gagal mengirim pengajuan (${respon.status}):\n${teksRespon}`;
+          kotakPesan.textContent = `Gagal mengirim pengajuan (${respon.status}):\n${await respon.text()}`;
           return;
         }
-
         kotakPesan.classList.add("sukses");
         kotakPesan.textContent = `Pengajuan ${jenis === "cuti" ? "Cuti" : "Izin"} berhasil dikirim dan menunggu persetujuan Kades atau Sekdes.`;
         document.getElementById("izin-alasan").value = "";
@@ -2507,9 +3058,7 @@
       const el = document.getElementById("pemdes-status-izin");
       const ikon = document.getElementById("pemdes-verif-ikon");
       if (!akunAktif) return;
-
       const rentangBulan = getRentangBulanISO();
-
       try {
         const respon = await fetch(
           `${baseUrl()}/pengajuan_izin_cuti?user_id=eq.${akunAktif.id}&tanggal_mulai=gte.${rentangBulan.awal}&tanggal_mulai=lte.${rentangBulan.akhir}&order=id.desc&limit=1`,
@@ -2544,13 +3093,12 @@
       if (!akunAktif) return;
       el.innerHTML = `<div class="kartu-riwayat-item">Memuat riwayat pengajuan...</div>`;
       try {
-        const respon = await fetch(
-          `${baseUrl()}/pengajuan_izin_cuti?user_id=eq.${akunAktif.id}&order=id.desc`,
-          { method: "GET", headers: headerDasar() }
-        );
+        const respon = await fetch(`${baseUrl()}/pengajuan_izin_cuti?user_id=eq.${akunAktif.id}&order=id.desc`, {
+          method: "GET", headers: headerDasar()
+        });
         const rows = await respon.json();
         if (!respon.ok) {
-          el.innerHTML = `<div class="kartu-riwayat-item">Gagal memuat riwayat (${respon.status}): ${JSON.stringify(rows)}</div>`;
+          el.innerHTML = `<div class="kartu-riwayat-item">Gagal memuat riwayat (${respon.status}).</div>`;
           return;
         }
         if (!Array.isArray(rows) || rows.length === 0) {
@@ -2559,22 +3107,16 @@
         }
         el.innerHTML = rows.map(r => {
           const isCuti = (r.jenis || "").toLowerCase() === "cuti";
-          const labelJenis = isCuti ? "Cuti" : "Izin";
           const rentang = formatRentangTanggalPendek(r.tanggal_mulai, r.tanggal_selesai);
           const ver = r.verifikator_role === "sekdes" ? "Sekdes" : "Kades";
           let kelasStatus = "menunggu";
           let teksStatus = "Menunggu";
-          if (r.status_akhir === "diterima") {
-            kelasStatus = "diterima";
-            teksStatus = `Pengajuan "DITERIMA" oleh ${ver}`;
-          } else if (r.status_akhir === "ditolak") {
-            kelasStatus = "ditolak";
-            teksStatus = `Pengajuan "DITOLAK" oleh ${ver}`;
-          }
+          if (r.status_akhir === "diterima") { kelasStatus = "diterima"; teksStatus = `Pengajuan "DITERIMA" oleh ${ver}`; }
+          else if (r.status_akhir === "ditolak") { kelasStatus = "ditolak"; teksStatus = `Pengajuan "DITOLAK" oleh ${ver}`; }
           return `
             <div class="kartu-riwayat-item">
               <div class="riwayat-top">
-                <span class="pil-jenis ${isCuti ? "cuti" : ""}">${labelJenis}</span>
+                <span class="pil-jenis ${isCuti ? "cuti" : ""}">${isCuti ? "Cuti" : "Izin"}</span>
                 <span class="riwayat-tanggal">${rentang}</span>
               </div>
               <div class="riwayat-alasan">${r.alasan || "-"}</div>
@@ -2601,26 +3143,26 @@
       document.getElementById("pemdes-stat-izin").textContent = String(Number(izinCuti || 0));
       document.getElementById("pemdes-stat-terpenuhi").textContent = String(amanTerpenuhi);
       document.getElementById("pemdes-stat-kurang").textContent = String(Number(kurang || 0));
+      document.getElementById("pemdes-label-tarif-denda").textContent = `Denda (${formatRupiah(tarif)}/kurang)`;
       document.getElementById("pemdes-stat-denda").textContent = `Estimasi denda ${formatRupiah(denda)}`;
     }
 
     async function muatRekapPemdes() {
       if (!akunAktif) return;
-      const targetBaku = akunAktif.is_operator ? 8 : 12;
-      const tarifBaku = TARIF_DENDA_DEFAULT;
+      await Promise.all([muatPengaturanSistem(), muatHariLiburTahun()]);
+      renderBiodataDanFotoPemdes(akunAktif);
+      const hariPiketSaya = await muatJadwalPiketUser(akunAktif.id);
+      renderKartuJadwalPiketPemdes(hariPiketSaya);
+
+      const targetBaku = getTargetUser(akunAktif);
+      const tarifBaku = getTarifDendaUser(akunAktif);
       const rentangBulan = getRentangBulanISO();
 
       try {
         const [resRekap, resAbsen, resIzin] = await Promise.all([
-          fetch(`${baseUrl()}/rekap_bulanan?user_id=eq.${akunAktif.id}&periode_bulan=eq.${rentangBulan.awal}&limit=1`, {
-            method: "GET", headers: headerDasar()
-          }),
-          fetch(`${baseUrl()}/absensi_harian?user_id=eq.${akunAktif.id}&tanggal=gte.${rentangBulan.awal}&tanggal=lte.${rentangBulan.akhir}&status_hadir=eq.true`, {
-            method: "GET", headers: headerDasar()
-          }),
-          fetch(`${baseUrl()}/pengajuan_izin_cuti?user_id=eq.${akunAktif.id}&tanggal_mulai=gte.${rentangBulan.awal}&tanggal_mulai=lte.${rentangBulan.akhir}&status_akhir=eq.diterima`, {
-            method: "GET", headers: headerDasar()
-          })
+          fetch(`${baseUrl()}/rekap_bulanan?user_id=eq.${akunAktif.id}&periode_bulan=eq.${rentangBulan.awal}&limit=1`, { method: "GET", headers: headerDasar() }),
+          fetch(`${baseUrl()}/absensi_harian?user_id=eq.${akunAktif.id}&tanggal=gte.${rentangBulan.awal}&tanggal=lte.${rentangBulan.akhir}&status_hadir=eq.true`, { method: "GET", headers: headerDasar() }),
+          fetch(`${baseUrl()}/pengajuan_izin_cuti?user_id=eq.${akunAktif.id}&tanggal_mulai=gte.${rentangBulan.awal}&tanggal_mulai=lte.${rentangBulan.akhir}&status_akhir=eq.diterima`, { method: "GET", headers: headerDasar() })
         ]);
 
         const rowsRekap = resRekap.ok ? await resRekap.json() : [];
@@ -2630,40 +3172,22 @@
         const hadirLive = Array.isArray(rowsAbsen) ? rowsAbsen.length : 0;
         const izinLive = Array.isArray(rowsIzin) ? rowsIzin.length : 0;
 
-        if (Array.isArray(rowsRekap) && rowsRekap.length > 0) {
-          const r = rowsRekap[0];
-          const target = r.target_bulanan ?? targetBaku;
-          const hadir = Math.max(Number(r.jumlah_hadir ?? 0), hadirLive);
-          const izinCuti = Math.max(Number(r.jumlah_izin_cuti_disetujui ?? 0), izinLive);
-          const terpenuhi = hadir + izinCuti;
-          const kurang = Math.max(0, target - terpenuhi);
-          const tarif = r.tarif_denda ?? tarifBaku;
-          const denda = kurang * tarif;
+        const r = (Array.isArray(rowsRekap) && rowsRekap.length > 0) ? rowsRekap[0] : null;
+        const target = r ? (r.target_bulanan ?? targetBaku) : targetBaku;
+        const hadir = r ? Math.max(Number(r.jumlah_hadir ?? 0), hadirLive) : hadirLive;
+        const izinCuti = r ? Math.max(Number(r.jumlah_izin_cuti_disetujui ?? 0), izinLive) : izinLive;
+        const terpenuhi = hadir + izinCuti;
+        const kurang = Math.max(0, target - terpenuhi);
 
-          perbaruiKartuProgresDanRingkasan({
-            periode: rentangBulan.ym,
-            target,
-            hadir,
-            izinCuti,
-            terpenuhi,
-            kurang,
-            tarif,
-            denda
-          });
-          return;
-        }
-
-        const terpenuhiLive = hadirLive + izinLive;
-        const kurangLive = Math.max(0, targetBaku - terpenuhiLive);
         perbaruiKartuProgresDanRingkasan({
           periode: rentangBulan.ym,
-          target: targetBaku,
-          hadir: hadirLive,
-          izinCuti: izinLive,
-          terpenuhi: terpenuhiLive,
-          kurang: kurangLive,
+          target,
+          hadir,
+          izinCuti,
+          terpenuhi,
+          kurang,
           tarif: tarifBaku,
-          denda: kurangLive * tarifBaku
+          denda: kurang * tarifBaku
         });
       } catch (_) {
         perbaruiKartuProgresDanRingkasan({
@@ -2681,10 +3205,7 @@
 
     async function muatPetaUsers() {
       try {
-        const respon = await fetch(
-          `${baseUrl()}/users?select=*&order=id.asc`,
-          { method: "GET", headers: headerDasar() }
-        );
+        const respon = await fetch(`${baseUrl()}/users?select=*&order=id.asc`, { method: "GET", headers: headerDasar() });
         if (!respon.ok) return [];
         const rows = await respon.json();
         if (Array.isArray(rows)) {
@@ -2705,6 +3226,7 @@
 
     async function muatRekapAdmin() {
       sinkronkanOpsiPeriodeOtomatis();
+      await muatPengaturanSistem();
       const el = document.getElementById("admin-rekap");
       const periodeDipilih = document.getElementById("admin-periode-select").value || getBulanAktifWITA();
       el.innerHTML = `<div class="hasil">Menghitung rekap bulanan secara real-time...</div>`;
@@ -2731,11 +3253,13 @@
         const rowsIzin = resIzin.ok ? await resIzin.json() : [];
 
         const hitungHadir = {};
+        const hitungLuarPiket = {};
         const hitungIzin = {};
 
         if (Array.isArray(rowsAbsen)) {
           rowsAbsen.forEach(a => {
             hitungHadir[a.user_id] = (hitungHadir[a.user_id] || 0) + 1;
+            if (a.di_luar_jadwal_piket) hitungLuarPiket[a.user_id] = (hitungLuarPiket[a.user_id] || 0) + 1;
           });
         }
         if (Array.isArray(rowsIzin)) {
@@ -2745,21 +3269,15 @@
         }
 
         const barisRekap = daftarTarget.map(u => {
-          const target = u.is_operator ? 8 : 12;
+          const target = getTargetUser(u);
+          const tarif = getTarifDendaUser(u);
           const hadir = hitungHadir[u.id] || 0;
+          const luarPiket = hitungLuarPiket[u.id] || 0;
           const izinCuti = hitungIzin[u.id] || 0;
           const terpenuhi = hadir + izinCuti;
           const kurang = Math.max(0, target - terpenuhi);
-          const denda = kurang * TARIF_DENDA_DEFAULT;
-          return {
-            user: u,
-            target,
-            hadir,
-            izinCuti,
-            terpenuhi,
-            kurang,
-            denda
-          };
+          const denda = kurang * tarif;
+          return { user: u, target, tarif, hadir, luarPiket, izinCuti, terpenuhi, kurang, denda };
         });
 
         let memenuhiCount = 0;
@@ -2776,7 +3294,7 @@
         const tglTutupTeks = formatTanggalTutupIndo(periodeDipilih === "ALL" ? getBulanAktifWITA() : periodeDipilih);
         document.getElementById("admin-info-tutup-teks").innerHTML =
           `Periode aktif: <strong>${periodeDipilih === "ALL" ? "Semua Periode" : formatLabelPeriode(periodeDipilih)}</strong> · Tanggal tutup buku: ${tglTutupTeks}.<br />` +
-          `<strong>Denda Rp80.000 per selisih kekurangan.</strong>`;
+          `<strong>Denda Perangkat Desa: ${formatRupiah(pengaturanSistem.denda_pemdes)} | Operator: ${formatRupiah(pengaturanSistem.denda_operator)} per selisih kekurangan.</strong>`;
 
         el.innerHTML = `
           <div class="tabel-rekap-wrap">
@@ -2786,10 +3304,10 @@
                   <th>Nama &amp; Jabatan</th>
                   <th>Target</th>
                   <th>Hadir</th>
-                  <th>Izin/Cuti<br />Disetujui</th>
-                  <th>Total<br />Terpenuhi</th>
-                  <th>Selisih<br />Kekurangan</th>
-                  <th>Total<br />Denda</th>
+                  <th>Izin/Cuti</th>
+                  <th>Terpenuhi</th>
+                  <th>Kurang</th>
+                  <th>Total Denda</th>
                 </tr>
               </thead>
               <tbody>
@@ -2797,21 +3315,22 @@
                   const u = item.user;
                   const nama = u.nama_lengkap || u.username_login || `User #${u.id}`;
                   const jabatan = u.jabatan || (u.is_operator ? "Operator" : "Perangkat Desa");
-                  const warnaTerpenuhi = item.kurang <= 0 ? "color:#15803d;font-weight:bold;" : "font-weight:bold;";
-                  const warnaKurang = item.kurang > 0 ? "color:#dc2626;font-weight:bold;" : "color:#15803d;font-weight:bold;";
-                  const warnaDenda = item.denda > 0 ? "color:#dc2626;font-weight:bold;" : "color:#15803d;font-weight:bold;";
+                  const infoLuar = item.luarPiket > 0
+                    ? `<div style="margin-top:2px;"><span class="pil-status-verif luar-piket">${item.luarPiket}x di luar jadwal</span></div>`
+                    : "";
                   return `
                     <tr>
                       <td>
                         <div style="font-weight:bold;color:#0f172a;">${nama}</div>
                         <div style="font-size:11px;color:#64748b;">${jabatan}</div>
+                        ${infoLuar}
                       </td>
                       <td>${item.target}</td>
                       <td>${item.hadir}</td>
                       <td>${item.izinCuti}</td>
-                      <td style="${warnaTerpenuhi}">${item.terpenuhi}</td>
-                      <td style="${warnaKurang}">${item.kurang}</td>
-                      <td style="${warnaDenda}">${formatAngkaTitik(item.denda)}</td>
+                      <td style="font-weight:bold;${item.kurang <= 0 ? "color:#15803d;" : ""}">${item.terpenuhi}</td>
+                      <td style="font-weight:bold;color:${item.kurang > 0 ? "#dc2626" : "#15803d"};">${item.kurang}</td>
+                      <td style="font-weight:bold;color:${item.denda > 0 ? "#dc2626" : "#15803d"};">${formatAngkaTitik(item.denda)}</td>
                     </tr>
                   `;
                 }).join("")}
@@ -2827,37 +3346,20 @@
     async function prosesTutupBukuAdmin() {
       const kotakPesan = document.getElementById("admin-rekap-pesan");
       const periodeDipilih = document.getElementById("admin-periode-select").value;
-      const ym = (periodeDipilih && periodeDipilih !== "ALL")
-        ? periodeDipilih
-        : getBulanAktifWITA();
+      const ym = (periodeDipilih && periodeDipilih !== "ALL") ? periodeDipilih : getBulanAktifWITA();
       const tglAkhirBulan = getRentangBulanISO(ym).akhir;
-
       kotakPesan.classList.remove("tersembunyi", "sukses");
       kotakPesan.textContent = `Memperbarui status tutup buku (${tglAkhirBulan})...`;
-
       try {
-        const respon = await fetch(
-          `${baseUrl()}/rekap_bulanan?periode_bulan=eq.${ym}-01`,
-          {
-            method: "PATCH",
-            headers: headerDasar({
-              "Content-Type": "application/json",
-              "Prefer": "return=minimal"
-            }),
-            body: JSON.stringify({
-              tanggal_tutup_buku: tglAkhirBulan,
-              status_tutup_buku: "ditutup",
-              updated_at: new Date().toISOString()
-            })
-          }
-        );
-
+        const respon = await fetch(`${baseUrl()}/rekap_bulanan?periode_bulan=eq.${ym}-01`, {
+          method: "PATCH",
+          headers: headerDasar({ "Content-Type": "application/json", "Prefer": "return=minimal" }),
+          body: JSON.stringify({ tanggal_tutup_buku: tglAkhirBulan, status_tutup_buku: "ditutup", updated_at: new Date().toISOString() })
+        });
         if (!respon.ok) {
-          const teksErr = await respon.text();
-          kotakPesan.textContent = `Tutup buku gagal (${respon.status}): ${teksErr}`;
+          kotakPesan.textContent = `Tutup buku gagal (${respon.status}): ${await respon.text()}`;
           return;
         }
-
         kotakPesan.classList.add("sukses");
         kotakPesan.textContent = `Tutup buku untuk periode ${formatLabelPeriode(ym)} (${tglAkhirBulan}) telah diperbarui.`;
         await muatRekapAdmin();
@@ -2876,7 +3378,6 @@
         elVerif.innerHTML = `<div class="kartu-verif-canva">Belum ada pengajuan Pemdes yang diverifikasi pada bulan ini.</div>`;
         return;
       }
-
       elVerif.innerHTML = `
         <div class="tabel-rekap-wrap" style="margin-top:0;">
           <table class="tabel-rekap-canva">
@@ -2894,32 +3395,18 @@
               ${rowsTerverifikasi.map(r => {
                 const u = daftarUsersCache[r.user_id] || {};
                 const namaPemohon = (u.nama_lengkap || u.username_login || `User ID ${r.user_id}`).toUpperCase();
-                const jabatanPemohon = u.jabatan || "Perangkat Desa";
                 const isCuti = String(r.jenis || "").toLowerCase() === "cuti";
-                const labelJenis = isCuti ? "Cuti" : "Izin";
                 const rentang = formatRentangTanggalPendek(r.tanggal_mulai, r.tanggal_selesai);
-                const stRaw = String(r.status_akhir || r.status || "").toLowerCase();
-                const isDiterima = ["diterima", "disetujui"].includes(stRaw);
-                const labelStatus = isDiterima ? "DITERIMA" : "DITOLAK";
-                const kelasPil = isDiterima ? "diterima" : "ditolak";
-                const verLabel = r.verifikator_role ? String(r.verifikator_role).toUpperCase() : "-";
-                const catatanHtml = r.catatan_admin
-                  ? `<div style="font-size:11px;color:#475569;margin-top:2px;">Catatan: ${r.catatan_admin}</div>`
-                  : "";
+                const isDiterima = ["diterima", "disetujui"].includes(String(r.status_akhir || r.status || "").toLowerCase());
+                const catatanHtml = r.catatan_admin ? `<div style="font-size:11px;color:#475569;margin-top:2px;">Catatan: ${r.catatan_admin}</div>` : "";
                 return `
                   <tr>
-                    <td>
-                      <div style="font-weight:bold;color:#0f172a;">${namaPemohon}</div>
-                      <div style="font-size:11px;color:#64748b;">${jabatanPemohon}</div>
-                    </td>
-                    <td><span class="pil-jenis ${isCuti ? "cuti" : ""}">${labelJenis}</span></td>
+                    <td><div style="font-weight:bold;">${namaPemohon}</div><div style="font-size:11px;color:#64748b;">${u.jabatan || "Perangkat Desa"}</div></td>
+                    <td><span class="pil-jenis ${isCuti ? "cuti" : ""}">${isCuti ? "Cuti" : "Izin"}</span></td>
                     <td style="white-space:nowrap;font-weight:bold;">${rentang}</td>
-                    <td>
-                      <div>${r.alasan || "-"}</div>
-                      ${catatanHtml}
-                    </td>
-                    <td><span class="pil-status-verif ${kelasPil}">${labelStatus}</span></td>
-                    <td style="font-weight:bold;">${verLabel}</td>
+                    <td><div>${r.alasan || "-"}</div>${catatanHtml}</td>
+                    <td><span class="pil-status-verif ${isDiterima ? "diterima" : "ditolak"}">${isDiterima ? "DITERIMA" : "DITOLAK"}</span></td>
+                    <td style="font-weight:bold;">${r.verifikator_role ? String(r.verifikator_role).toUpperCase() : "-"}</td>
                   </tr>
                 `;
               }).join("")}
@@ -2934,90 +3421,54 @@
       const elVerif = document.getElementById("admin-daftar-terverifikasi");
       el.innerHTML = `<div class="kartu-verif-canva">Memuat daftar pengajuan...</div>`;
       elVerif.innerHTML = `<div class="kartu-verif-canva">Memuat daftar yang telah diverifikasi bulan ini...</div>`;
-
       await muatPetaUsers();
       const rentangBulan = getRentangBulanISO();
-
       try {
-        const respon = await fetch(`${baseUrl()}/pengajuan_izin_cuti?order=id.desc`, {
-          method: "GET",
-          headers: headerDasar()
-        });
+        const respon = await fetch(`${baseUrl()}/pengajuan_izin_cuti?order=id.desc`, { method: "GET", headers: headerDasar() });
         const rows = await respon.json();
-        if (!respon.ok) {
-          el.innerHTML = `<div class="kartu-verif-canva">Gagal memuat pengajuan (${respon.status}): ${JSON.stringify(rows)}</div>`;
-          elVerif.innerHTML = `<div class="kartu-verif-canva">Gagal memuat daftar terverifikasi.</div>`;
+        if (!respon.ok || !Array.isArray(rows)) {
+          el.innerHTML = `<div class="kartu-verif-canva">Gagal memuat pengajuan.</div>`;
           return;
         }
-        if (!Array.isArray(rows) || rows.length === 0) {
-          document.getElementById("stat-admin-menunggu").textContent = "0";
-          document.getElementById("stat-admin-diterima").textContent = "0";
-          document.getElementById("stat-admin-ditolak").textContent = "0";
-          el.innerHTML = `<div class="kartu-verif-canva">Tidak ada pengajuan yang menunggu verifikasi.</div>`;
-          renderDaftarTerverifikasi([]);
-          return;
-        }
-
-        let countMenunggu = 0;
-        let countDiterima = 0;
-        let countDitolak = 0;
-        const rowsMenunggu = [];
-        const rowsTerverifikasiBulanIni = [];
-
+        let countMenunggu = 0, countDiterima = 0, countDitolak = 0;
+        const rowsMenunggu = [], rowsTerverifikasiBulanIni = [];
         rows.forEach(r => {
           const stRaw = String(r.status_akhir || r.status || "menunggu").toLowerCase();
           const tglAcuan = String(r.tanggal_mulai || r.created_at || "").slice(0, 10);
           const diBulanAktif = tglAcuan >= rentangBulan.awal && tglAcuan <= rentangBulan.akhir;
-
           if (["diterima", "disetujui"].includes(stRaw)) {
-            if (diBulanAktif) {
-              countDiterima += 1;
-              rowsTerverifikasiBulanIni.push(r);
-            }
+            if (diBulanAktif) { countDiterima += 1; rowsTerverifikasiBulanIni.push(r); }
           } else if (["ditolak", "rejected"].includes(stRaw)) {
-            if (diBulanAktif) {
-              countDitolak += 1;
-              rowsTerverifikasiBulanIni.push(r);
-            }
+            if (diBulanAktif) { countDitolak += 1; rowsTerverifikasiBulanIni.push(r); }
           } else {
             countMenunggu += 1;
             rowsMenunggu.push(r);
           }
         });
-
         document.getElementById("stat-admin-menunggu").textContent = String(countMenunggu);
         document.getElementById("stat-admin-diterima").textContent = String(countDiterima);
         document.getElementById("stat-admin-ditolak").textContent = String(countDitolak);
-
         renderDaftarTerverifikasi(rowsTerverifikasiBulanIni);
 
         if (rowsMenunggu.length === 0) {
           el.innerHTML = `<div class="kartu-verif-canva">Semua pengajuan telah diverifikasi. Tidak ada antrean menunggu.</div>`;
           return;
         }
-
         el.innerHTML = rowsMenunggu.map(r => {
           const u = daftarUsersCache[r.user_id] || {};
-          const namaPemohon = (u.nama_lengkap || u.username_login || `User ID ${r.user_id}`).toUpperCase();
-          const jabatanPemohon = u.jabatan || "Perangkat Desa";
           const isCuti = String(r.jenis || "").toLowerCase() === "cuti";
-          const labelJenis = isCuti ? "Cuti" : "Izin";
-          const rentang = formatRentangTanggalPendek(r.tanggal_mulai, r.tanggal_selesai);
-
           return `
             <div class="kartu-verif-canva">
               <div class="verif-baris-atas">
                 <div>
-                  <div class="nama-pemohon">${namaPemohon}</div>
-                  <div class="jabatan-pemohon">${jabatanPemohon}</div>
+                  <div class="nama-pemohon">${(u.nama_lengkap || u.username_login || `User ID ${r.user_id}`).toUpperCase()}</div>
+                  <div class="jabatan-pemohon">${u.jabatan || "Perangkat Desa"}</div>
                 </div>
-                <span class="pil-jenis ${isCuti ? "cuti" : ""}">${labelJenis}</span>
+                <span class="pil-jenis ${isCuti ? "cuti" : ""}">${isCuti ? "Cuti" : "Izin"}</span>
               </div>
-              <div class="tanggal-pengajuan-tebal">${rentang}</div>
+              <div class="tanggal-pengajuan-tebal">${formatRentangTanggalPendek(r.tanggal_mulai, r.tanggal_selesai)}</div>
               <div class="alasan-pengajuan-teks">Alasan: ${r.alasan || "-"}</div>
-              <div class="catatan-kedudukan-box">
-                Kades dan Sekdes memiliki kedudukan verifikator yang sama; keputusan salah satu langsung berlaku.
-              </div>
+              <div class="catatan-kedudukan-box">Kades dan Sekdes memiliki kedudukan verifikator yang sama; keputusan salah satu langsung berlaku.</div>
               <input id="catatan-item-${r.id}" class="input-catatan-canva" placeholder="Catatan singkat (opsional)" value="${r.catatan_admin ? String(r.catatan_admin).replace(/"/g, "&quot;") : ""}" />
               <div class="tombol-verif-grid">
                 <button type="button" class="btn-terima-canva" onclick="prosesVerifikasi(${r.id}, 'terima')">Terima</button>
@@ -3036,52 +3487,27 @@
       const inputItem = document.getElementById(`catatan-item-${pengajuanId}`);
       const catatan = (inputItem && inputItem.value.trim()) ? inputItem.value.trim() : null;
       const kotakDetail = document.getElementById("admin-detail");
-
       kotakDetail.classList.remove("tersembunyi", "sukses");
       kotakDetail.textContent = `Memproses ${keputusan.toUpperCase()} untuk pengajuan #${pengajuanId}...`;
-
       try {
         const respon = await fetch(`${baseUrl()}/rpc/proses_verifikasi_izin_cuti`, {
           method: "POST",
-          headers: headerDasar({
-            "Content-Type": "application/json",
-            "Prefer": "return=representation"
-          }),
-          body: JSON.stringify({
-            p_pengajuan_id: pengajuanId,
-            p_verifikator_role: roleVer,
-            p_keputusan: keputusan,
-            p_catatan: catatan
-          })
+          headers: headerDasar({ "Content-Type": "application/json", "Prefer": "return=representation" }),
+          body: JSON.stringify({ p_pengajuan_id: pengajuanId, p_verifikator_role: roleVer, p_keputusan: keputusan, p_catatan: catatan })
         });
-
         const teksRespon = await respon.text();
-        let dataHasil = teksRespon;
-        try {
-          dataHasil = teksRespon ? JSON.parse(teksRespon) : null;
-        } catch (_) {}
-
         if (!respon.ok) {
           kotakDetail.textContent = `Gagal memproses verifikasi (${respon.status}): ${teksRespon}`;
           return;
         }
-
-        const barisTerbaru = Array.isArray(dataHasil) ? dataHasil[0] : dataHasil;
-        const u = daftarUsersCache[barisTerbaru?.user_id] || {};
-        const namaPemohon = u.nama_lengkap || u.username_login || `User ID ${barisTerbaru?.user_id || pengajuanId}`;
-        const labelKeputusan = keputusan === "terima" ? "DITERIMA" : "DITOLAK";
-
         kotakDetail.classList.add("sukses");
-        kotakDetail.textContent =
-          `VERIFIKASI BERHASIL (${labelKeputusan} oleh ${roleVer.toUpperCase()}): ${namaPemohon} (${formatRentangTanggalPendek(barisTerbaru?.tanggal_mulai, barisTerbaru?.tanggal_selesai)}) — data telah dipindahkan ke tabel Daftar Pemdes yang Telah Diverifikasi.`;
-
+        kotakDetail.textContent = `VERIFIKASI BERHASIL (${keputusan === "terima" ? "DITERIMA" : "DITOLAK"} oleh ${roleVer.toUpperCase()}).`;
         await muatDaftarPengajuanAdmin();
       } catch (err) {
-        kotakDetail.textContent = `Kesalahan saat memproses verifikasi: ${err.message}`;
+        kotakDetail.textContent = `Kesalahan: ${err.message}`;
       }
     }
 
-    /* Modal: Tambah / Edit Data Pemdes */
     function bukaModalTambahPemdes() {
       document.getElementById("pemdes-edit-id").value = "";
       document.getElementById("judul-modal-pemdes").textContent = "Tambah Data Pemdes Baru";
@@ -3092,6 +3518,7 @@
       document.getElementById("pemdes-inp-role").value = "pemdes";
       document.getElementById("pemdes-inp-operator").value = "false";
       document.getElementById("modal-pemdes-pesan").classList.add("tersembunyi");
+      setCentangHariPiket([]);
       bukaModal("modal-form-pemdes");
     }
 
@@ -3107,6 +3534,10 @@
       document.getElementById("pemdes-inp-role").value = u.role || "pemdes";
       document.getElementById("pemdes-inp-operator").value = u.is_operator ? "true" : "false";
       document.getElementById("modal-pemdes-pesan").classList.add("tersembunyi");
+      setCentangHariPiket(petaJadwalPiketCache[u.id] || []);
+      muatJadwalPiketUser(u.id).then(hari => {
+        if (document.getElementById("pemdes-edit-id").value === String(u.id)) setCentangHariPiket(hari);
+      });
       bukaModal("modal-form-pemdes");
     }
 
@@ -3122,64 +3553,49 @@
       const isOperator = document.getElementById("pemdes-inp-operator").value === "true";
 
       pesanBox.classList.remove("tersembunyi", "sukses");
-
       if (!nama || !uname || !jabatan) {
         pesanBox.textContent = "Lengkapi Nama Lengkap, Username Login, dan Jabatan.";
         return;
       }
-
       pesanBox.textContent = "Menyimpan data ke Supabase...";
-
-      const payload = {
-        nama_lengkap: nama,
-        username_login: uname,
-        jabatan,
-        role,
-        is_operator: isOperator
-      };
-
       try {
         const url = editId ? `${baseUrl()}/users?id=eq.${encodeURIComponent(editId)}` : `${baseUrl()}/users`;
-        const method = editId ? "PATCH" : "POST";
         const respon = await fetch(url, {
-          method,
-          headers: headerDasar({
-            "Content-Type": "application/json",
-            "Prefer": "return=minimal"
-          }),
-          body: JSON.stringify(payload)
+          method: editId ? "PATCH" : "POST",
+          headers: headerDasar({ "Content-Type": "application/json", "Prefer": "return=minimal" }),
+          body: JSON.stringify({ nama_lengkap: nama, username_login: uname, jabatan, role, is_operator: isOperator })
         });
-
         if (!respon.ok) {
-          const teksRespon = await respon.text();
-          pesanBox.textContent = `Gagal menyimpan data (${respon.status}): ${teksRespon}`;
+          pesanBox.textContent = `Gagal menyimpan data (${respon.status}): ${await respon.text()}`;
           return;
         }
-
         simpanFotoLokal(editId || null, uname, fotoUrl);
-
         if (fotoUrl && /^https?:\/\//i.test(fotoUrl)) {
           try {
-            const filterFoto = editId
-              ? `id=eq.${encodeURIComponent(editId)}`
-              : `username_login=eq.${encodeURIComponent(uname)}`;
+            const filterFoto = editId ? `id=eq.${encodeURIComponent(editId)}` : `username_login=eq.${encodeURIComponent(uname)}`;
             await fetch(`${baseUrl()}/users?${filterFoto}`, {
               method: "PATCH",
-              headers: headerDasar({
-                "Content-Type": "application/json",
-                "Prefer": "return=minimal"
-              }),
+              headers: headerDasar({ "Content-Type": "application/json", "Prefer": "return=minimal" }),
               body: JSON.stringify({ foto_url: fotoUrl })
             });
           } catch (_) {}
         }
 
+        const hariPiketDipilih = ambilCentangHariPiket();
+        let idTargetUser = editId;
+        if (!idTargetUser) {
+          const resCari = await fetch(`${baseUrl()}/users?username_login=eq.${encodeURIComponent(uname)}&select=id&order=id.desc&limit=1`, { method: "GET", headers: headerDasar() });
+          if (resCari.ok) {
+            const rowsCari = await resCari.json();
+            if (Array.isArray(rowsCari) && rowsCari.length > 0) idTargetUser = String(rowsCari[0].id);
+          }
+        }
+        if (idTargetUser) await simpanJadwalPiketUser(idTargetUser, hariPiketDipilih);
+
         tutupModal("modal-form-pemdes");
         halamanPesan.classList.remove("tersembunyi");
         halamanPesan.classList.add("sukses");
-        halamanPesan.textContent = editId
-          ? `Data "${nama}" berhasil diperbarui.`
-          : `Akun "${nama}" berhasil ditambahkan.`;
+        halamanPesan.textContent = editId ? `Data "${nama}" berhasil diperbarui.` : `Akun "${nama}" berhasil ditambahkan.`;
         await muatDatabasePemdes();
       } catch (err) {
         pesanBox.textContent = `Kesalahan menyimpan data: ${err.message}`;
@@ -3191,29 +3607,21 @@
       const pesanBox = document.getElementById("admin-pemdes-pesan");
       pesanBox.classList.remove("tersembunyi", "sukses");
       if (!confirm(`Reset kunci perangkat (HP) untuk "${u?.nama_lengkap || id}" agar bisa login di HP baru?`)) return;
-
       try {
         const respon = await fetch(`${baseUrl()}/users?id=eq.${encodeURIComponent(id)}`, {
           method: "PATCH",
-          headers: headerDasar({
-            "Content-Type": "application/json",
-            "Prefer": "return=minimal"
-          }),
-          body: JSON.stringify({
-            device_id: null,
-            device_info: null,
-            device_terdaftar_at: null
-          })
+          headers: headerDasar({ "Content-Type": "application/json", "Prefer": "return=minimal" }),
+          body: JSON.stringify({ device_id: null, device_info: null, device_terdaftar_at: null })
         });
         if (!respon.ok) {
-          pesanBox.textContent = `Gagal mereset perangkat (${respon.status}): ${await respon.text()}`;
+          pesanBox.textContent = `Gagal mereset perangkat (${respon.status}).`;
           return;
         }
         pesanBox.classList.add("sukses");
         pesanBox.textContent = `Kunci perangkat HP untuk "${u?.nama_lengkap || id}" berhasil dibuka.`;
         await muatDatabasePemdes();
       } catch (err) {
-        pesanBox.textContent = `Kesalahan mereset perangkat: ${err.message}`;
+        pesanBox.textContent = `Kesalahan: ${err.message}`;
       }
     }
 
@@ -3226,33 +3634,31 @@
         return;
       }
       if (!confirm(`Hapus permanen data "${u?.nama_lengkap || id}" dari database?`)) return;
-
       try {
         const respon = await fetch(`${baseUrl()}/users?id=eq.${encodeURIComponent(id)}`, {
           method: "DELETE",
           headers: headerDasar({ "Prefer": "return=minimal" })
         });
         if (!respon.ok) {
-          pesanBox.textContent = `Gagal menghapus data (${respon.status}): ${await respon.text()}`;
+          pesanBox.textContent = `Gagal menghapus data (${respon.status}).`;
           return;
         }
         pesanBox.classList.add("sukses");
         pesanBox.textContent = `Data "${u?.nama_lengkap || id}" berhasil dihapus.`;
         await muatDatabasePemdes();
       } catch (err) {
-        pesanBox.textContent = `Kesalahan menghapus data: ${err.message}`;
+        pesanBox.textContent = `Kesalahan: ${err.message}`;
       }
     }
 
     async function muatDatabasePemdes() {
       const elTabel = document.getElementById("admin-tabel-pemdes");
       const users = await muatPetaUsers();
-
+      await muatSemuaJadwalPiket();
       if (!users || users.length === 0) {
         elTabel.innerHTML = `<div class="kartu-verif-canva">Belum ada data pada tabel users.</div>`;
         return;
       }
-
       elTabel.innerHTML = `
         <div class="tabel-rekap-wrap" style="margin-top:0;">
           <table class="tabel-rekap-canva">
@@ -3266,12 +3672,16 @@
             </thead>
             <tbody>
               ${users.map(u => {
-                const targetLabel = u.is_operator ? "Op (8)" : "Pemdes (12)";
+                const targetLabel = u.is_operator
+                  ? `Op (${pengaturanSistem.target_operator})`
+                  : `Pemdes (${pengaturanSistem.target_pemdes})`;
                 const terkunci = Boolean(u.device_id);
                 const statusHpHtml = terkunci
                   ? `<span class="pil-status-verif diterima" title="${u.device_info || ""}">Terkunci 1 HP</span>`
                   : `<span class="pil-status-verif" style="background:#e2e8f0;color:#475569;">Belum Terkunci</span>`;
                 const fotoEfektif = getFotoEfektifUser(u);
+                const daftarHariPiket = petaJadwalPiketCache[u.id] || [];
+                const teksPiket = daftarHariPiket.length > 0 ? daftarHariPiket.join(", ") : "Belum diatur";
                 const fotoStatus = fotoEfektif
                   ? `<span style="color:var(--hijau-teks);font-weight:bold;">Ada</span>`
                   : `<span style="color:var(--abu);">Kosong</span>`;
@@ -3281,6 +3691,7 @@
                       <div style="font-weight:bold;color:#0f172a;">${u.nama_lengkap || "-"}</div>
                       <div style="font-size:11px;color:#64748b;">${u.jabatan || "-"} · ${targetLabel}</div>
                       <div style="font-size:11px;color:var(--biru-aksen);">@${u.username_login} (${u.role})</div>
+                      <div style="font-size:11px;color:#0f766e;margin-top:2px;">Piket: ${teksPiket}</div>
                     </td>
                     <td>${fotoStatus}</td>
                     <td>${statusHpHtml}</td>
@@ -3302,45 +3713,28 @@
       const kotakHasil = document.getElementById("status-koneksi");
       const btn = document.getElementById("btn-cek");
       const uname = document.getElementById("username").value.trim();
-
       kotakHasil.classList.remove("sukses");
-
       if (!uname) {
         kotakHasil.textContent = "Silakan isi Username Login terlebih dahulu.";
         return;
       }
-
       btn.disabled = true;
       kotakHasil.textContent = "Memeriksa akun & perangkat di Supabase...";
-
       try {
-        const endpoint = `${baseUrl()}/users?username_login=eq.${encodeURIComponent(uname)}&select=*`;
-        const respon = await fetch(endpoint, {
-          method: "GET",
-          headers: headerDasar()
+        const respon = await fetch(`${baseUrl()}/users?username_login=eq.${encodeURIComponent(uname)}&select=*`, {
+          method: "GET", headers: headerDasar()
         });
-
         const teksRespon = await respon.text();
         let data;
-        try {
-          data = JSON.parse(teksRespon);
-        } catch (_) {
-          data = teksRespon;
-        }
-
+        try { data = JSON.parse(teksRespon); } catch (_) { data = teksRespon; }
         if (!respon.ok) {
-          kotakHasil.textContent =
-            `Respon Supabase (${respon.status}):\n` +
-            (typeof data === "string" ? data : JSON.stringify(data, null, 2));
+          kotakHasil.textContent = `Respon Supabase (${respon.status}):\n` + (typeof data === "string" ? data : JSON.stringify(data, null, 2));
           return;
         }
-
         if (!Array.isArray(data) || data.length === 0) {
-          kotakHasil.textContent =
-            `Username "${uname}" tidak ditemukan pada tabel users.`;
+          kotakHasil.textContent = `Username "${uname}" tidak ditemukan pada tabel users.`;
           return;
         }
-
         const userRow = data[0];
         const fotoLokal = getFotoEfektifUser(userRow);
         if (fotoLokal) userRow.foto_url = fotoLokal;
@@ -3353,6 +3747,7 @@
     }
 
     sinkronkanOpsiPeriodeOtomatis();
+    muatPengaturanSistem();
   </script>
 </body>
 </html>
