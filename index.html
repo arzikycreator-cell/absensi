@@ -2230,7 +2230,6 @@
       if (!akunAktif) {
         document.getElementById("catatan-jam-masuk").textContent = "Belum absen";
         document.getElementById("catatan-jam-pulang").textContent = "Belum absen";
-        document.getElementById("catatan-jarak").textContent = "-";
         return;
       }
 
@@ -2244,14 +2243,11 @@
         if (!Array.isArray(rows) || rows.length === 0) {
           document.getElementById("catatan-jam-masuk").textContent = "Belum absen";
           document.getElementById("catatan-jam-pulang").textContent = "Belum absen";
-          document.getElementById("catatan-jarak").textContent = "-";
           return;
         }
         const cat = rows[0];
         document.getElementById("catatan-jam-masuk").textContent = formatJamSingkat(cat.jam_masuk);
         document.getElementById("catatan-jam-pulang").textContent = formatJamSingkat(cat.jam_pulang);
-        document.getElementById("catatan-jarak").textContent =
-          (cat.jarak_meter !== null && cat.jarak_meter !== undefined) ? `${cat.jarak_meter} meter` : "-";
       } catch (_) {}
     }
 
@@ -2454,6 +2450,7 @@
           ketOtomatis;
 
         await muatCatatanHariIni();
+        await muatRekapPemdes();
       } catch (err) {
         el.textContent = `Kesalahan saat menyimpan absensi: ${err.message}`;
       }
